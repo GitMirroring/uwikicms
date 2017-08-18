@@ -19,7 +19,7 @@
  MA  02110-1301  USA
 */
 ?>
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html lang="<?php echo $this->get_lang(); ?>">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
@@ -177,7 +177,7 @@ if (count($langs)>0) {
 
     <?php if ($this->need_google()) {?>
     <div id="google">
-       <form action="http://www.google.fr/search" method="get" id="google_form">
+       <form action="https://www.google.com/search" method="get" id="google_form">
        <p>
 	    <input type="hidden" id="google_ie" name="ie" value="latin1" />
 	    <input type="hidden" id="google_as_dt" name="as_dt" value="i" />
