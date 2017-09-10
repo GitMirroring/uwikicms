@@ -672,7 +672,7 @@ class UWC_Page {
   }
 
   function get_help_url() {
-    return "http://www.ufoot.org/uwikicms/doc/manual";
+    return "https://ufoot.org/software/uwikicms/doc/manual";
   }
 
   function get_allinoneform_url() {

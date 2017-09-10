@@ -21,7 +21,7 @@
 
 $this->messages=array
   (
-   "about"=>"<a href=\"http://www.ufoot.org/uwikicms\">UWiKiCMS</a> version %s par <a href=\"mailto:ufoot@ufoot.org\">U-Foot</a>",
+   "about"=>"<a href=\"https://ufoot.org/software/uwikicms\">UWiKiCMS</a> version %s par <a href=\"mailto:ufoot@ufoot.org\">U-Foot</a>",
 
    "title"=>"Titre",
    "text"=>"Texte",
@@ -72,7 +72,7 @@ $this->messages=array
    "rights_3"=>"Document confidentiel.",
    "meta_description"=>"%s (pas de description d&eacute;taill&eacute;e)",
    "meta_copyright"=>"Copyleft &copy; %s %s",
-   "page_generated_by_uwikicms"=>"Page g&eacute;n&eacute;r&eacute;e par <a href=\"http://www.ufoot.org/uwikicms\">UWiKiCMS</a> %s le %s.",
+   "page_generated_by_uwikicms"=>"Page g&eacute;n&eacute;r&eacute;e par <a href=\"https://ufoot.org/software/uwikicms\">UWiKiCMS</a> %s le %s.",
    "xul_generated_by_uwikicms"=>"Interface XUL g&eacute;n&eacute;r&eacute;e par UWiKiCMS %s le %s.",
    "last_update"=>"Mis &agrave; jour le %s.",
    "source"=>"Source&nbsp;:",
