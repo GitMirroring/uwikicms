@@ -26,6 +26,7 @@ class UWC_Sql {
 		   "insert_content"=>"INSERT INTO uwikicms_content SET content_path='%s', content_lang='%s', content_title='%s', content_author='%s', content_date_create=NOW(), content_date_update=NOW(), content_text='%s', content_status=%d, content_order=%d",
 		   "update_content"=>"UPDATE uwikicms_content SET content_title='%s', content_author='%s', content_date_update=NOW(), content_text='%s', content_status=%d, content_order=%d WHERE content_path='%s' AND content_lang='%s'",
 		   "update_content_without_date_update"=>"UPDATE uwikicms_content SET content_title='%s', content_author='%s', content_text='%s', content_status=%d, content_order=%d WHERE content_path='%s' AND content_lang='%s'",
+		   "update_content_status"=>"UPDATE uwikicms_content SET content_status=%d WHERE content_path LIKE '%s/%%' AND content_lang='%s' AND content_status<=%d",
 		   "delete_content_by_path_and_lang"=>"DELETE FROM uwikicms_content WHERE content_path='%s' AND content_lang='%s'",
 		   "select_content_by_path_and_lang"=>"SELECT content_title, UNIX_TIMESTAMP(content_date_create) AS content_date_create, UNIX_TIMESTAMP(content_date_update) AS content_date_update, content_text, content_status, content_order, user_label, user_copyright_holder, user_email FROM uwikicms_content, uwikicms_user WHERE content_path='%s' AND content_lang='%s' AND content_author=user_id",
 		   "select_content_lang_by_path"=>"SELECT content_lang FROM uwikicms_content WHERE content_path='%s'",

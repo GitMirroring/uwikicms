@@ -137,6 +137,23 @@ class UWC_Data {
     }
   }
 
+  function update_content_status($path,$lang,$old_status,$new_status) {
+    /* 
+     * Do not perform update if title is  NULL/empty, this should
+     * prevent weird bugs (root page being resetted...) and anyway, if one
+     * wants to get rid of content -> delete is safer...
+     */
+    if ($title) {
+      $path=$this->prefix.$path;
+      $query=sprintf($this->sql->query["update_content_status"],
+		     (int) uwc_format_escape_sql($new_status),
+		     uwc_format_escape_sql($path),
+             uwc_format_escape_sql($lang),
+             (int) uwc_format_escape_sql($old_status));
+      $this->query($query);    
+    }
+  }
+
   function delete_content_by_path_and_lang($path,$lang) {
     $path=$this->prefix.$path;
     $query=sprintf($this->sql->query["delete_content_by_path_and_lang"],
