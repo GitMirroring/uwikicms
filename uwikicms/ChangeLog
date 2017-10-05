@@ -1,3 +1,7 @@
+2017-10-05 : Christian Mauduit <ufoot@ufoot.org>
+
+	* Added hashtags support.
+
 2016-03-20 : Christian Mauduit <ufoot@ufoot.org>
 
 	* Added ORDER BY in image select request to garantee order

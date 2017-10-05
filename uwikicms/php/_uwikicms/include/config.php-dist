@@ -44,6 +44,8 @@ class UWC_Config {
 
   // This name will appear at the bottom of each public page.
   var $copyright_holder = "Christian Mauduit"; // setup by ./configure
+  // Used for Twitter, Facebook, page description
+  var $hashtags = "uwikicms";
 
   var $session_lifetime = 10800; // 3 hours by default
 

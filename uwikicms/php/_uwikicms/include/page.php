@@ -94,11 +94,11 @@ class UWC_Page {
      * 403 and 404 for binary images need to fall back
      * on the corresponding HTML page.
      */
-    if (($this->context->action=="404" || 
-	 $this->context->action=="403") && 
+    if (($this->context->action=="404" ||
+	 $this->context->action=="403") &&
 	preg_match("/image_(preview|full)/",$this->context->get_type())) {
       $this->content=new UWC_Image($this->data,$this->context->get_path(),$this->context->get_lang(),$this->auth,$this->context->get_image_id());
-      $this->context->update_action($this->content);      
+      $this->context->update_action($this->content);
     }
 
     $this->process();
@@ -190,6 +190,21 @@ class UWC_Page {
     return $title=uwc_format_text_to_html($this->content->get_title());
   }
 
+  function get_hashtags() {
+    if isset($this->conf, "hashtags") {
+      return $this->conf->hashtags;
+    }
+    return array();
+  }
+
+  function get_raw_hashtags() {
+    $hashtags="";
+    foreach ($this->get_hashtags() as $hashtag) {
+      $hashtags.="#".$hashtag." ";
+    }
+    return $hashtags;
+  }
+
   function get_author() {
     return $this->content->get_author();
   }
@@ -204,7 +219,7 @@ class UWC_Page {
     return $copyright_holder;
   }
 
-  function get_copyright_holder_with_mailto() {    
+  function get_copyright_holder_with_mailto() {
     $email=$this->content->get_email();
     if ($email) {
       $copyright_holder_with_mailto=sprintf("<a href=\"mailto:%s\">%s</a>",
@@ -271,7 +286,7 @@ class UWC_Page {
   function get_lang_height() {
     return $this->conf->lang_height;
   }
- 
+
   function get_rss_width() {
     return $this->conf->rss_width;
   }
@@ -826,7 +841,7 @@ class UWC_Page {
     return htmlentities($this->make_url_no_esc($path,$params),ENT_COMPAT|ENT_XHTML,"ISO-8859-15");
   }
 
-  function make_img_link($image_id,$linkname) { 
+  function make_img_link($image_id,$linkname) {
     $path=$this->get_path();
 
     $image=new UWC_Image($this->data,$path,$this->context->get_lang(),$this->auth,$image_id);
@@ -845,7 +860,7 @@ class UWC_Page {
       $make_url_array=array("session"=>"");
     }
 
-    if ($this->context->action=="allinone") {      
+    if ($this->context->action=="allinone") {
       $url_full=$this->make_url(uwc_image_make_full_url($path,$image_id),$make_url_array);
       $full_w=$image->get_full_w();
       $full_h=$image->get_full_h();
@@ -860,14 +875,14 @@ class UWC_Page {
     } else {
       $url_preview=$this->make_url(uwc_image_make_preview_url($path,$image_id),$make_url_array);
       $html=uwc_format_html_for_img_link_preview($url_page,$url_preview,$image->get_preview_w(),$image->get_preview_h(),$image->get_alt(),$image->get_longdesc(),$linkname,$this->img_odd);
-      
+
       $this->img_odd=!$this->img_odd;
     }
 
     return $html;
   }
 
-  function make_page_link($rel_path,$linkname) { 
+  function make_page_link($rel_path,$linkname) {
     /*
      * Ugly piece of code, needs heavy rewritting but will
      * probably stay as is for ages... It's too late, getting tired...
@@ -906,7 +921,7 @@ class UWC_Page {
     return $html;
   }
 
-  function make_lang_link($lang,$linkname) { 
+  function make_lang_link($lang,$linkname) {
     if (!$linkname) {
       $linkname=$this->translate("view_lang_".$lang);
     }
@@ -929,7 +944,7 @@ class UWC_Page {
   }
 
   function get_meta_description() {
-    return uwc_format_text_to_html(uwc_format_cut_text(uwc_format_no_markup($this->content->get_text()),UWC_PAGE_DESCRIPTION_SIZE));
+    return uwc_format_text_to_html(uwc_format_cut_text($this->get_raw_hashtags().uwc_format_no_markup($this->content->get_text()),UWC_PAGE_DESCRIPTION_SIZE));
   }
 
   function get_meta_keywords() {
@@ -939,10 +954,14 @@ class UWC_Page {
     foreach ($this->get_parents() as $parent) {
       if ($parent["title"]) {
 	$keywords.=", ".uwc_format_text_to_html($parent["title"]);
-      }	
+      }
     }
 
     $keywords.=", ".$this->get_title();
+
+    foreach ($this->get_hashtags() as $hashtag) {
+      $keywords.=", #".$hashtag;
+    }
 
     return $keywords;
   }
@@ -1280,7 +1299,7 @@ class UWC_Page {
       break;
     case "imagedelete":
       $this->data->delete_image_by_id($this->context->get_image_id());
-      $this->data->delete_legend_by_image_id($this->context->get_image_id());      
+      $this->data->delete_legend_by_image_id($this->context->get_image_id());
       break;
     case "clearcache":
       uwc_cache_purge($this->conf,0);
@@ -1313,7 +1332,7 @@ class UWC_Page {
        * General case, we use the template system.
        */
       include $this->get_prefix()."/_uwikicms/template/php/begin.php";
-      
+
       switch ($this->context->action) {
 	/*
 	 * There's a switch here to filter the "allowed" templates
