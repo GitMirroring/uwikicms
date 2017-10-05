@@ -191,7 +191,7 @@ class UWC_Page {
   }
 
   function get_hashtags() {
-    if isset($this->conf, "hashtags") {
+    if (isset($this->conf, "hashtags")) {
       return $this->conf->hashtags;
     }
     return array();
