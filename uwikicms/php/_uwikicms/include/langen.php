@@ -137,6 +137,8 @@ $this->messages=array
    "facebook_about"=>"Share %s on facebook",
    "twitter"=>"Tweet %s",
    "twitter_about"=>"Share %s on Twitter",
+   "pinterest"=>"Pinterest %s",
+   "pinterest_about"=>"Save %s on Pinterest",
    "do_date_update"=>"Update last modification date",
 
    "" => ""

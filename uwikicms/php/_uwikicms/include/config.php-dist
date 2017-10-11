@@ -66,6 +66,8 @@ class UWC_Config {
   var $facebook_height=16; // icon size
   var $twitter_width=16; // icon size
   var $twitter_height=16; // icon size
+  var $pinterest_width=16; // icon size
+  var $pinterest_height=16; // icon size
 
   var $news_max_nb = 3; // max number of news (RSS within HTML)
   var $news_max_age = 92; // max age of news (RSS within HTML) in days

@@ -97,9 +97,12 @@
     <a href="<?php echo $this->get_rss_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/rss.png" width="<?php echo $this->get_rss_width(); ?>" height="<?php echo $this->get_rss_height(); ?>" alt="<?php echo sprintf($this->translate("rss"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("rss_about"),$this->get_title()); ?>" class="msiehackbox" /></a>
     <?php } ?>
     <?php if ($this->need_share()) { ?>
-    <?php if ($this->need_home() || $this->need_prev() || $this->need_up() || $this->need_next() || $this->need_rss()) { ?><span class="textmode"> | </span><?php } ?>
+<?php if ($this->need_home() || $this->need_prev() || $this->need_up() || $this->need_next() || $this->need_rss()) { ?><span class="textmode"> | </span><?php } ?>
     </span><a href="<?php echo $this->get_facebook_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/facebook.png" width="<?php echo $this->get_facebook_width(); ?>" height="<?php echo $this->get_facebook_height(); ?>" alt="<?php echo sprintf($this->translate("facebook"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("facebook_about"),$this->get_title()); ?>" class="msiehackbox" /></a>
     <span class="textmode"> | </span><a href="<?php echo $this->get_twitter_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/twitter.png" width="<?php echo $this->get_twitter_width(); ?>" height="<?php echo $this->get_twitter_height(); ?>" alt="<?php echo sprintf($this->translate("twitter"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("twitter_about"),$this->get_title()); ?>" class="msiehackbox" /></a>
+    <?php } ?>
+    <?php if ($this->need_pinterest()) { ?>
+    <span class="textmode"> | </span><a href="<?php echo $this->get_pinterest_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/pinterest.png" width="<?php echo $this->get_pinterest_width(); ?>" height="<?php echo $this->get_pinterest_height(); ?>" alt="<?php echo sprintf($this->translate("pinterest"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("pinterest_about"),$this->get_title()); ?>" class="msiehackbox" /></a>
     <?php } ?>
 
     <span class="textmode"> ] </span>

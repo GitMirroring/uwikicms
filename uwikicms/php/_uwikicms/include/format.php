@@ -21,6 +21,7 @@
 
 define("UWC_FORMAT_LONGDESC_CUT", 80);
 define("UWC_FORMAT_TWITTER_CUT", 100);
+define("UWC_FORMAT_PINTEREST_CUT", 250);
 
 function uwc_format_escape_sql($str) {
   $str=uwc_format_unescape_gpc($str);
@@ -76,6 +77,10 @@ function uwc_format_text_to_xul($str) {
 
 function uwc_format_html_to_twitter($str) {
   return iconv("ISO-8859-15","UTF-8",uwc_format_cut_text(uwc_format_html_to_text($str),UWC_FORMAT_TWITTER_CUT));
+}
+
+function uwc_format_html_to_pinterest($str) {
+  return iconv("ISO-8859-15","UTF-8",uwc_format_cut_text(uwc_format_html_to_text($str),UWC_FORMAT_PINTEREST_CUT));
 }
 
 function uwc_format_text_to_html_attribute($str) {

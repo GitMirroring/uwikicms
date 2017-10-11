@@ -311,6 +311,14 @@ class UWC_Page {
     return $this->conf->twitter_height;
   }
 
+  function get_pinterest_width() {
+    return $this->conf->pinterest_width;
+  }
+
+  function get_pinterest_height() {
+    return $this->conf->pinterest_height;
+  }
+
   function get_news_max_nb() {
     return $this->conf->news_max_nb;
   }
@@ -590,6 +598,10 @@ class UWC_Page {
     return $this->conf->siteurl.$this->make_url($this->get_path(),array("login"=>"","password"=>"","session"=>"","css"=>"","action"=>""));
   }
 
+  function get_absolute_image_full_url() {
+      return $this->conf->siteurl.$this->get_image_full_url();
+  }
+
   function make_absolute_url_clean($path) {
     return $this->conf->siteurl.$this->make_url($path,array("login"=>"","password"=>"","session"=>"","css"=>"","action"=>""));
   }
@@ -616,6 +628,10 @@ class UWC_Page {
 
   function get_twitter_url() {
       return sprintf("https://twitter.com/intent/tweet?text=%s&url=%s",urlencode(uwc_format_html_to_twitter($this->get_title()." ".$this->get_meta_description())),urlencode($this->get_absolute_url_clean()));
+  }
+
+  function get_pinterest_url() {
+      return sprintf("https://www.pinterest.com/pin/create/button?media=%s&url=%s&description=%s",urlencode($this->get_absolute_image_full_url()),urlencode($this->get_absolute_url_clean()),urlencode(uwc_format_html_to_pinterest($this->get_title()." - ".$this->get_meta_description())));
   }
 
   function get_css_yes_url() {
@@ -1146,6 +1162,10 @@ class UWC_Page {
 
   function need_share() {
     return $this->content->get_status()==0;
+  }
+
+  function need_pinterest() {
+    return $this->content->get_status()==0 && preg_match("/image_page/",$this->context->get_type());
   }
 
   function include_external() {
