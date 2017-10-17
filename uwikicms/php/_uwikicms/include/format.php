@@ -19,7 +19,6 @@
  MA  02110-1301  USA
 */
 
-define("UWC_FORMAT_LONGDESC_CUT", 80);
 define("UWC_FORMAT_TWITTER_CUT", 100);
 define("UWC_FORMAT_PINTEREST_CUT", 250);
 
@@ -143,38 +142,31 @@ function uwc_format_cut_text($text,$limit) {
   return $text_cut;
 }
 
-function uwc_format_html_for_img_link_preview($url_page,$url_preview,$w,$h,$alt,$longdesc,$linkname,$odd) {
-  /*
-  switch ($linkname) {
-  case "left":
-  case "right":
-  case "center":
-    $style=$linkname;
-    break;
-  case "auto":
-  default:
-    $style=$odd ? "left" : "right";
-    break;
-  }
-  */
+function uwc_format_html_for_img_link_preview($url_page,$url,$url_preview,$w,$h,$alt,$longdesc,$odd) {
   $style=$odd ? "odd" : "even";
 
 
   $alt=uwc_format_text_to_html_attribute($alt);
-  //$longdesc=uwc_format_text_to_html(uwc_format_cut_text($longdesc,UWC_FORMAT_LONGDESC_CUT));
   $longdesc=uwc_format_text_to_html($longdesc);
-  
-  $html="<div class=\"image $style\"><div><a href=\"$url_page\"><img src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\" class=\"msiehackimage\" /></a></div><div>$longdesc</div></div>\n";
+
+  if (!$url) {
+      $html="<div class=\"image $style\"><div><a href=\"$url_page\"><img src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\" class=\"msiehackimage\" /></a></div><div>$longdesc</div></div>\n";
+  } else {
+      $html="<div class=\"image $style\"><div><a href=\"$url_page\"><img src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\" class=\"msiehackimage\" /></a></div><div><a href=\"$url\" title=\"$alt\">$longdesc</a></div></div>\n";
+  }
   
   return $html;
 }
 
-function uwc_format_html_for_img_link_full($url_page,$url_preview,$w,$h,$alt,$longdesc,$linkname) {
+function uwc_format_html_for_img_link_full($url_page,$url,$url_preview,$w,$h,$alt,$longdesc) {
   $alt=uwc_format_text_to_html_attribute($alt);
-  //$longdesc=uwc_format_text_to_html(uwc_format_cut_text($longdesc,UWC_FORMAT_LONGDESC_CUT));
   $longdesc=uwc_format_text_to_html($longdesc);
-  
-  $html="<div class=\"image full\"><div><a href=\"$url_page\"><img src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\" class=\"msiehackimage\" /></a></div><div>$longdesc</div></div>\n";
+
+  if (!$url) {
+      $html="<div class=\"image full\"><div><a href=\"$url_page\"><img src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\" class=\"msiehackimage\" /></a></div><div>$longdesc</div></div>\n";
+  } else {
+      $html="<div class=\"image full\"><div><a href=\"$url_page\"><img src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\" class=\"msiehackimage\" /></a></div><div><a href=\"$url\" title=\"$alt\">$longdesc</a></div></div>\n";
+  }
   
   return $html;
 }

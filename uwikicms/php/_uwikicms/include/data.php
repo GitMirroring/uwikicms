@@ -348,7 +348,7 @@ class UWC_Data {
     return $this->query_select($query);    
   }
 
-  function insert_image($id,$path,$imagefile,$filename) {
+  function insert_image($id,$path,$imagefile,$filename,$url) {
     $path=$this->prefix.$path;
     $sql_data=uwc_image_prepare_sql($imagefile);
     $query=sprintf($this->sql->query["insert_image"],
@@ -360,7 +360,8 @@ class UWC_Data {
 		   uwc_format_escape_sql_bin($sql_data["full"]),
 		   (int) uwc_format_escape_sql($sql_data["full_w"]),
 		   (int) uwc_format_escape_sql($sql_data["full_h"]),
-		   uwc_format_escape_sql($filename));
+           uwc_format_escape_sql($filename),
+		   uwc_format_escape_sql($url));
     $this->query($query);    
   }
 
@@ -443,7 +444,7 @@ class UWC_Data {
     return $this->query_select($query);        
   }
 
-  function update_image($id,$imagefile,$filename) {
+  function update_image($id,$imagefile,$filename,$url) {
     $sql_data=uwc_image_prepare_sql($imagefile);
     $query=sprintf($this->sql->query["update_image"],
 		   uwc_format_escape_sql_bin($sql_data["preview"]),
@@ -454,6 +455,13 @@ class UWC_Data {
 		   (int) uwc_format_escape_sql($sql_data["full_h"]),
 		   uwc_format_escape_sql($filename),
 		   (int) uwc_format_escape_sql($id));
+    $this->query($query);    
+  }
+
+  function update_image_url($id,$url) {
+    $query=sprintf($this->sql->query["update_image_url"],
+		   uwc_format_escape_sql($url),
+           (int) uwc_format_escape_sql($id));
     $this->query($query);    
   }
 

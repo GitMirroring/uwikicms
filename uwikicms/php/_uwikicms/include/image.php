@@ -58,6 +58,7 @@ class UWC_Image {
   var $percent_h=0;
   var $size=0;
   var $filename="";
+  var $url="";
 
   function UWC_Image(&$data,$path,$lang,&$auth,$image_id) {
     $this->data=& $data;
@@ -81,6 +82,7 @@ class UWC_Image {
       $this->full_h=(int) $row["image_full_h"];
       $this->size=(int) $row["image_size"];
       $this->filename=$row["image_filename"];
+      $this->url=$row["image_url"];
       $this->fullscaled_w=$this->full_w;
       $this->fullscaled_h=$this->full_h;
       uwc_image_calc_fullscaled($this->fullscaled_w,$this->fullscaled_h);
@@ -285,6 +287,11 @@ class UWC_Image {
   function get_filename() {
     $this->update_data();
     return $this->filename;
+  }
+
+  function get_url() {
+    $this->update_data();
+    return $this->url;
   }
 }
 

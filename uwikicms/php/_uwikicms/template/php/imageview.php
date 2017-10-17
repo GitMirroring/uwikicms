@@ -23,10 +23,15 @@
 
 <div class="image">
 <div>
-<a href="<?php echo $this->get_image_full_url(); ?>"><img src="<?php echo $this->get_image_full_url(); ?>" width="<?php echo $this->get_image_view_w(); ?>" height="<?php echo $this->get_image_view_h(); ?>" alt="<?php echo $this->get_legend_alt(); ?>" class="msiehackimage" /></a>
+<a href="<?php if ($this->has_image_url()) { echo $this->get_image_url(); } else { echo $this->get_image_full_url(); } ?>"><img src="<?php echo $this->get_image_full_url(); ?>" width="<?php echo $this->get_image_view_w(); ?>" height="<?php echo $this->get_image_view_h(); ?>" alt="<?php echo $this->get_legend_alt(); ?>" class="msiehackimage" /></a>
 </div>
 <div>
-<?php echo $this->translate4("filename_width_height_size",$this->get_image_filename(),$this->get_image_full_w(),$this->get_image_full_h(),$this->get_image_size()); ?>
+<?php if ($this->has_image_url()) {
+  echo $this->translate3("link_title",$this->get_image_url(),$this->get_legend_alt(),$this->get_image_url());
+} else {
+  echo $this->translate4("filename_width_height_size",$this->get_image_filename(),$this->get_image_full_w(),$this->get_image_full_h(),$this->get_image_size());
+}
+?>
 </div>
 </div>
 

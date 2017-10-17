@@ -77,6 +77,7 @@ CREATE TABLE uwikicms_image (
 	image_full_w INT NOT NULL,
 	image_full_h INT NOT NULL,
 	image_filename VARCHAR(63) NOT NULL,
+	image_url TEXT NOT NULL DEFAULT '',
 	PRIMARY KEY (image_id)
 );
 

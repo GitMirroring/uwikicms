@@ -797,6 +797,14 @@ class UWC_Page {
     return uwc_format_text_to_html($this->content->get_filename());
   }
 
+  function get_image_url() {
+    return uwc_format_text_to_html_attribute($this->content->get_url());
+  }
+
+  function has_image_url() {
+    return $this->content->get_url() != "";
+  }
+
   function get_legend_alt() {
     return uwc_format_text_to_html_attribute($this->content->get_alt());
   }
@@ -857,12 +865,13 @@ class UWC_Page {
     return htmlentities($this->make_url_no_esc($path,$params),ENT_COMPAT|ENT_XHTML,"ISO-8859-15");
   }
 
-  function make_img_link($image_id,$linkname) {
+  function make_img_link($image_id, $linkname) {
     $path=$this->get_path();
 
     $image=new UWC_Image($this->data,$path,$this->context->get_lang(),$this->auth,$image_id);
     $url_page=$this->make_url(uwc_image_make_page_url($path,$image_id));
-
+    $url=$image->get_url();
+    
     if ($image->get_status()>0) {
       $make_url_array=array();
     } else {
@@ -887,10 +896,10 @@ class UWC_Page {
 	$full_w=ceil($full_w/$coef);
 	$full_h=ceil($full_h/$coef);
       }
-      $html=uwc_format_html_for_img_link_full($url_page,$url_full,$full_w,$full_h,$image->get_alt(),$image->get_longdesc(),$linkname);
+      $html=uwc_format_html_for_img_link_full($url_page,$url,$url_full,$full_w,$full_h,$image->get_alt(),$image->get_longdesc());
     } else {
       $url_preview=$this->make_url(uwc_image_make_preview_url($path,$image_id),$make_url_array);
-      $html=uwc_format_html_for_img_link_preview($url_page,$url_preview,$image->get_preview_w(),$image->get_preview_h(),$image->get_alt(),$image->get_longdesc(),$linkname,$this->img_odd);
+      $html=uwc_format_html_for_img_link_preview($url_page,$url,$url_preview,$image->get_preview_w(),$image->get_preview_h(),$image->get_alt(),$image->get_longdesc(),$this->img_odd);
 
       $this->img_odd=!$this->img_odd;
     }
@@ -1290,7 +1299,8 @@ class UWC_Page {
       $this->data->insert_image($this->context->get_image_id(),
 				uwc_content_get_parent_path($this->get_path()),
 				uwc_request_get_file_tmp("imagefile"),
-				uwc_request_get_file_remote("imagefile"));
+                uwc_request_get_file_remote("imagefile"),
+                $this->request->get_value("url"));
       $this->data->insert_legend($this->context->get_image_id(),
 				 $this->get_lang(),
 				 $this->request->get_value("alt"),
@@ -1300,10 +1310,11 @@ class UWC_Page {
     case "imageupdate":
       $imagefile=uwc_request_get_file_tmp("imagefile");
       if (uwc_image_check_file($imagefile)) {
-	$this->data->update_image($this->context->get_image_id(),
+	    $this->data->update_image($this->context->get_image_id(),
 				  $imagefile,
-				  uwc_request_get_file_remote("imagefile"));
+        uwc_request_get_file_remote("imagefile"));
       }
+      $this->data->update_image_url($this->context->get_image_id(), $this->request->get_value("url"));
       if ($this->content->legend_exists()) {
 	$this->data->update_legend($this->context->get_image_id(),
 				   $this->get_lang(),

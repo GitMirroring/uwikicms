@@ -28,6 +28,8 @@
 <dd><input type="text" size="<?php echo $this->get_input_width1(); ?>" maxlength="255" name="alt" value="<?php echo $this->get_legend_alt(); ?>" class="edit" /> </dd>
 <dt><?php echo $this->translate("longdesc"); ?></dt>
 <dd><textarea cols="<?php echo $this->get_input_width1(); ?>" rows="<?php echo $this->get_input_height1(); ?>" name="longdesc"><?php echo $this->get_legend_longdesc(); ?></textarea></dd>
+<dt><?php echo $this->translate("url"); ?></dt>
+<dd><input type="text" size="<?php echo $this->get_input_width1(); ?>" maxlength="255" name="url" value="<?php echo $this->get_image_url(); ?>" class="edit" /> </dd>
 <dt><?php echo $this->translate("imagefile"); ?></dt>
 <dd><input type="file" size="<?php echo $this->get_input_width1(); ?>" name="imagefile" value="" class="button" /> </dd>
 <dt><?php echo $this->translate("current_image"); ?></dt>
