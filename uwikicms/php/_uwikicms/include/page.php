@@ -1073,15 +1073,15 @@ class UWC_Page {
   }
 
   function need_action_tree() {
-    return $this->context->action!="tree" && $this->viewable() && $this->need_children();
+    return $this->context->action!="tree" && $this->get_user_status()==0 && $this->viewable() && $this->need_children();
   }
 
   function need_action_css_no() {
-    return $this->context->use_css && !$this->need_action_view();
+    return $this->context->use_css && $this->get_user_status()==0 && !$this->need_action_view();
   }
 
   function need_action_css_yes() {
-    return !$this->context->use_css && !$this->need_action_view();
+    return !$this->context->use_css && $this->get_user_status()==0 && !$this->need_action_view();
   }
 
   function need_action_update() {
