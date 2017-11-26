@@ -111,7 +111,7 @@ class Options {
     }
     srand((double)microtime()*1000003);
     $this->values["mcrypt_key"]=md5(getcwd().serialize($this->values).rand());
-    $iv_bin=mcrypt_create_iv(mcrypt_get_iv_size(MCRYPT_BLOWFISH, MCRYPT_MODE_CBC), MCRYPT_DEV_RANDOM);
+    $iv_bin=random_bytes(32);
     $this->values["mcrypt_iv"]=bin2hex($iv_bin);
     $this->process_bool_option("debug", $this->bools["debug"]);
     $this->process_bool_option("release", $release);

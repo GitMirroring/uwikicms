@@ -20,10 +20,10 @@
 
 DROP TABLE IF EXISTS uwikicms_content;
 CREATE TABLE uwikicms_content (
-	content_path VARCHAR(255) NOT NULL,
+	content_path CHAR(191) NOT NULL,
 	content_lang CHAR(2) NOT NULL,
-	content_title VARCHAR(255) NOT NULL,
-	content_author VARCHAR(15) NOT NULL,
+	content_title CHAR(255) NOT NULL,
+	content_author CHAR(15) NOT NULL,
 	content_date_create DATETIME NOT NULL,
 	content_date_update DATETIME NOT NULL,
 	content_text LONGTEXT NOT NULL,
@@ -44,13 +44,13 @@ CREATE INDEX uwikicms_content_idx_path_status ON uwikicms_content (content_path,
 
 DROP TABLE IF EXISTS uwikicms_user;
 CREATE TABLE uwikicms_user (
-	user_id VARCHAR(15) NOT NULL,
+	user_id CHAR(15) NOT NULL,
 	user_passwd CHAR(32) NOT NULL,
-	user_label VARCHAR(255) NOT NULL,
-	user_copyright_holder VARCHAR(255) NOT NULL,
-	user_email VARCHAR(255) NOT NULL,
+	user_label CHAR(255) NOT NULL,
+	user_copyright_holder CHAR(255) NOT NULL,
+	user_email CHAR(255) NOT NULL,
 	user_status INT NOT NULL DEFAULT 0,
-	user_domain_regex VARCHAR(255) NOT NULL DEFAULT '.*',
+	user_domain_regex CHAR(255) NOT NULL DEFAULT '.*',
 	PRIMARY KEY (user_id)
 );
 
@@ -69,14 +69,14 @@ INSERT INTO uwikicms_user (user_id,user_passwd,user_label,user_copyright_holder,
 DROP TABLE IF EXISTS uwikicms_image;
 CREATE TABLE uwikicms_image (
 	image_id INT NOT NULL AUTO_INCREMENT,
-	image_container_path VARCHAR(255) NOT NULL,
+	image_container_path CHAR(255) NOT NULL,
 	image_preview BLOB NOT NULL,
 	image_preview_w INT NOT NULL,
 	image_preview_h INT NOT NULL,
 	image_full LONGBLOB NOT NULL,
 	image_full_w INT NOT NULL,
 	image_full_h INT NOT NULL,
-	image_filename VARCHAR(63) NOT NULL,
+	image_filename CHAR(63) NOT NULL,
 	image_url TEXT NOT NULL DEFAULT '',
 	PRIMARY KEY (image_id)
 );
@@ -87,7 +87,7 @@ DROP TABLE IF EXISTS uwikicms_legend;
 CREATE TABLE uwikicms_legend (
 	legend_image_id INT NOT NULL AUTO_INCREMENT,
 	legend_lang CHAR(2) NOT NULL,
-	legend_alt VARCHAR(255) NOT NULL,
+	legend_alt CHAR(255) NOT NULL,
 	legend_longdesc TEXT NOT NULL,
 	PRIMARY KEY (legend_image_id,legend_lang)
 );

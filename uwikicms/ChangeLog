@@ -1,3 +1,9 @@
+2017-11-26 : Christian Mauduit <ufoot@ufoot.org>
+
+	* Made code PHP7 compatible.
+
+	* Added docker scripts to test quickly.
+
 2017-10-18 : Christian Mauduit <ufoot@ufoot.org>
 
 	* Less links in the action box.

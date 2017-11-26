@@ -29,12 +29,11 @@ class UWC_Db {
   }
 
   function connect() {
-    $this->cnx=mysql_connect($this->conf->dbhost,
+    $this->cnx=mysqli_connect($this->conf->dbhost,
 			     $this->conf->dbuser,
-			     $this->conf->dbpasswd)
-      or die("Unable to connect on MySQL server on \"".$this->conf->dbhost."\" : " . mysql_error());
-    mysql_select_db($this->conf->dbname, $this->cnx)
-      or die ("Unable to select MySQL database \"".$this->conf->dbname."\" : " . mysql_error());
+			     $this->conf->dbpasswd,
+		             $this->conf->dbname)
+      or die("Unable to connect on MySQL server on \"".$this->conf->dbhost."\" : " . mysqli_connect_error());
   }
 
   function get_cnx() {
@@ -45,16 +44,16 @@ class UWC_Db {
   }
 
   function query($query) {
-    $result = mysql_query($query,$this->get_cnx())
-      or die ("Unable to execute MySQL request \"".$query."\" : " . mysql_error());    
+    $result = mysqli_query($this->get_cnx(), $query)
+        or die ("Unable to execute MySQL request \"".$query."\" : " . mysqli_error($this->get_cnx()));    
   }
 
   function query_select($query) {
     if ($this->select_result) {
       $this->query_select_free();
     }
-    $this->select_result = mysql_query($query,$this->get_cnx())
-      or die ("Unable to execute MySQL request \"".$query."\" : " . mysql_error());        
+    $this->select_result = mysqli_query($this->get_cnx(), $query)
+      or die ("Unable to execute MySQL request \"".$query."\" : " . mysqli_error());        
     return $this->select_result;
   }
 
@@ -63,7 +62,7 @@ class UWC_Db {
       $select_result = $this->select_result;
     }
     if ($select_result) {
-      $num_rows=mysql_num_rows($select_result);
+      $num_rows=mysqli_num_rows($select_result);
     } else {
       $num_rows=0;
     }
@@ -76,7 +75,7 @@ class UWC_Db {
       $select_result = $this->select_result;
     }
     if ($select_result) {
-      $row = mysql_fetch_array($select_result, MYSQL_ASSOC);
+      $row = mysqli_fetch_array($select_result, MYSQL_ASSOC);
     } else {
       $row = false;
     }
@@ -92,7 +91,7 @@ class UWC_Db {
       $this->select_result=false;
     }
     if ($select_result) {
-      mysql_free_result($select_result);      
+      mysqli_free_result($select_result);      
     }
   }
 }
