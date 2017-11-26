@@ -75,7 +75,7 @@ class UWC_Db {
       $select_result = $this->select_result;
     }
     if ($select_result) {
-      $row = mysqli_fetch_array($select_result, MYSQL_ASSOC);
+      $row = mysqli_fetch_array($select_result, MYSQLI_ASSOC);
     } else {
       $row = false;
     }
