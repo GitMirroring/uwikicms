@@ -313,21 +313,22 @@ Commented out since we do not need this Database stuff in UWikiCms
    //////////////////////////////////////////////////////////////////////
    // you shouldn't have to edit anything below this line
    function compute_default_scripturl() {
-      global $HTTP_SERVER_VARS, $SERVER_PORT, $SERVER_NAME, $SCRIPT_NAME, $HTTPS;
-      if (!ini_get('register_globals') or (ini_get('register_globals') == 'off')) {
-          extract($HTTP_SERVER_VARS);
-      }
-      
-      if (!empty($HTTPS) && $HTTPS != 'off') {
-         $proto = 'https';
-         $dflt_port = 443;
-      }
-      else {
-         $proto = 'http';
-         $dflt_port = 80;
-      }
-      $port = ($SERVER_PORT == $dflt_port) ? '' : ":$SERVER_PORT";
-      return $proto . '://' . $SERVER_NAME . $port . $SCRIPT_NAME;
+      // global $HTTP_SERVER_VARS, $SERVER_PORT, $SERVER_NAME, $SCRIPT_NAME, $HTTPS;
+      // if (!ini_get('register_globals') or (ini_get('register_globals') == 'off')) {
+      //     extract($HTTP_SERVER_VARS);
+      // }
+      //
+      // if (!empty($HTTPS) && $HTTPS != 'off') {
+      //    $proto = 'https';
+      //    $dflt_port = 443;
+      // }
+      // else {
+      //    $proto = 'http';
+      //    $dflt_port = 80;
+      // }
+      // $port = ($SERVER_PORT == $dflt_port) ? '' : ":$SERVER_PORT";
+      // return $proto . '://' . $SERVER_NAME . $port . $SCRIPT_NAME;
+      return "http://localhost"; // Not used in UWiKiCMS
    }
 
    if (empty($ScriptUrl)) {
