@@ -30,7 +30,9 @@ RUN cd /etc/apache2/mods-enabled && ln -s ../mods-available/rewrite.load .
 RUN ln -s /etc/phpmyadmin/apache.conf /etc/apache2/conf-enabled/phpmyadmin.conf
 COPY php.tar.gz /root/php.tar.gz
 RUN cd /var/www && tar xzf /root/php.tar.gz && rm -rf /var/www/uwkikicms && mv /var/www/php /var/www/uwikicms
+RUN install -d /var/www/uwikicms/_uwikicms/cache
 RUN install -d /var/www/uwikicms/_uwikicms/tmp
+RUN chmod ug+rwx /var/www/uwikicms/_uwikicms/cache
 RUN chmod ug+rwx /var/www/uwikicms/_uwikicms/tmp
 RUN chown -R root:www-data /var/www/uwikicms
 
