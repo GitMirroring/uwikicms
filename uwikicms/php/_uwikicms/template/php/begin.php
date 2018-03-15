@@ -110,8 +110,8 @@
     <?php } ?>
 
     <?php $langs=$this->get_translated();
-if (count($langs)>0) { 
-  $first=true; ?>    
+if (count($langs)>0) {
+  $first=true; ?>
     <div id="langs">
     <span class="textmode"> [ </span>
     <?php foreach ($langs as $lang) {
@@ -129,14 +129,14 @@ if (count($langs)>0) {
     <div id="parents">
     <?php foreach ($this->get_parents() as $parent) { ?>
     <a href="<?php echo $this->make_url($parent["path"]); ?>">
-<?php 
+<?php
    if ($parent["title"]) {
      echo uwc_format_text_to_html($parent["title"]);
    } else {
      echo $this->translate("no_title");
    }
 ?>
-    </a> &gt; 
+    </a> &gt;
     <?php } ?>
     <?php echo $this->get_title(); ?>
     </div>
@@ -147,7 +147,12 @@ if (count($langs)>0) {
     <ul>
     <?php foreach ($this->get_children() as $child) { ?>
       <li> <a href="<?php echo $this->make_url($child["path"]);?>">
-<?php 
+<?php
+   if ($child["image_id"] && $child["image_preview_w"] && $child["image_preview_h"] && $child["title"]) {
+?>
+<img src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo (int) ($child["image_preview_w"]/3.16); ?>" height="<?php echo (int) ($child["image_preview_h"]/3.16); ?>"></img>
+<?php
+   }
    if ($child["title"]) {
      echo uwc_format_text_to_html($child["title"]);
    } else {
@@ -165,7 +170,7 @@ if (count($langs)>0) {
     <ul>
     <?php foreach ($this->get_news() as $news) { ?>
       <li> <a href="<?php echo $this->make_url($news["path"]);?>">
-<?php 
+<?php
    if ($news["title"]) {
      echo uwc_format_text_to_html($news["title"]);
    } else {
@@ -189,7 +194,7 @@ if (count($langs)>0) {
 	    <input type="submit" id="google_search" name="search" value="<?php echo $this->translate("google_search"); ?>" />
        </p>
         </form>
-    </div> 
+    </div>
     <?php } ?>
 
     </div>

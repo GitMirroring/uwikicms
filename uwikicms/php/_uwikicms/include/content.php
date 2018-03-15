@@ -118,21 +118,57 @@ class UWC_Content {
         }
     }
 
+    function get_random_image_for_path($path) {
+        $image=array();
+        while ($image == array()) {
+            $this->data->select_image_by_container_path($path);
+            $images=array();
+            while ($row=$this->data->query_select_fetch_row()) {
+                $found=true;
+                $id=(int) $row["image_id"];
+                $preview_w=(int) $row["image_preview_w"];
+                $preview_h=(int) $row["image_preview_h"];
+                $url=uwc_image_make_preview_url($path,$id);
+                $item = array("image_id"=>$id,
+                              "image_preview_url"=>$url,
+                              "image_preview_w"=>$preview_w,
+                              "image_preview_h"=>$preview_h);
+                array_push($images, $item);
+            }
+            $this->data->query_select_free();
+            if (count($images)>0) {
+                $image=$images[rand(0,count($images)-1)];
+            }
+            if ($path=="") {
+                // Stop processing if we're already at site root.
+                return $image;
+            }
+            $path=uwc_content_get_parent_path($path);
+        }
+        return $image;
+    }
+
     function update_children_data() {
         if (!$this->children_updated) {
             $this->children_updated=true;
-            $this->children=array();
+            $children=array();
             if ($this->get_user_status()==2) {
                 $this->data->select_content_children_by_path_lang_status_and_domain_regex($this->path,$this->lang,$this->get_user_status(),$this->get_user_domain_regex());
             } else {
                 $this->data->select_content_children_by_path_lang_and_status($this->path,$this->lang,$this->get_user_status());
             }
             while ($row=$this->data->query_select_fetch_row()) {
-                array_push($this->children,
+                array_push($children,
                            array("path"=>$row["content_path"],
                                  "title"=>$row["content_title"]));
             }
             $this->data->query_select_free();
+            $this->children=array();
+            foreach ($children as $child) {
+                array_push($this->children,
+                           array_merge($child,
+                                       $this->get_random_image_for_path($child["path"])));
+            }
         }
     }
 
