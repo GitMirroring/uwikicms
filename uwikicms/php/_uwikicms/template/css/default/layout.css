@@ -1,139 +1,189 @@
-/*
- UWiKiCMS is a lightweight web content management system.
- Copyright (C) 2005, 2006, 2007, 2009, 2013, 2015, 2016, 2017, 2018 Christian Mauduit <ufoot@ufoot.org>
-
- This program is free software; you can redistribute it and/or
- modify it under the terms of the GNU General Public License as
- published by the Free Software Foundation; either version 2 of
- the License, or (at your option) any later version.
-
- This program is distributed in the hope that it will be useful,
- but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- GNU General Public License for more details.
-
- You should have received a copy of the GNU General Public
- License along with this program; if not, write to the Free
- Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston,
- MA  02110-1301  USA
-*/
-
-#title { 
-    text-align: center;
-} 
-
-#control { 
-    margin: 16px;
-    padding: 4px;
+* {
+    box-sizing: border-box;
     float: left;
+    padding: 0px;
+    margin: 0px;
+    border-width: 0px;
+    border-style: solid;
 }
 
-#parents {  
-} 
+.page {
+      width: 100%;
+      }
 
-#nav { 
+.menu ul {
+    list-style-type: none;
+    overflow: hidden;
+    width: 100%;
+    display:inline;
+}
+
+.menu li {
+display:block;
+    padding: 0.5em;
+    border-color: transparent;
+    border-width: 1px;
     text-align: center;
-}  
+}
 
-#langs { 
+.menu div {
+width:100%;
+text-align: center;
+}
+
+.odd ul {
+    list-style-type: none;
+    overflow: hidden;
+    width: 100%;
+    display:inline;
+    margin: 1em;
+}
+
+.odd li {
+display:block;
+    padding: 0.5em;
+    border-color: transparent;
+    border-width: 1px;
     text-align: center;
-} 
+}
 
-#children { 
-} 
+.odd div {
+text-align: center;
+}
 
-#google { 
+.even ul {
+    list-style-type: none;
+    overflow: hidden;
+    width: 100%;
+    display:inline;
+    margin: 1em;
+}
+
+.even li {
+display:block;
+    padding: 0.5em;
+    border-color: transparent;
+    border-width: 1px;
     text-align: center;
-} 
-
-#message { 
-    clear: both;
-    text-align: center;
-    margin: 8px;
-    padding: 4px;
 }
 
-#continue { 
-    text-align: center;
-    margin: 8px;
-    padding: 4px;
-} 
-
-#content { 
-    margin: 8px;
-    padding: 4px;
+.even div {
+text-align: center;
 }
 
-#edit { 
-    margin: 8px;
-    padding: 4px;
+.preview div {
+width:100%;
 }
 
-#tree { 
-    clear: both;
-    margin: 8px;
-    padding: 4px;
+.preview img{
+float: none;
+max-width:200px;
+width:100%;
+height:auto;
+padding: 1em;
 }
 
-#actions { 
-    float: right;
-    position: fixed;
-    right: 4px;
-    bottom: 4px;
-    text-align: right;
+.legend {
+width: 100%;
+float: none;
+text-align: center;
 }
 
-#infos {  
-    clear: both;
-    text-align: right;
-    margin-top: 10em;
-    margin-bottom: 16px;
-    margin-left: 16px;
-    margin-right: 16px;
-    width: 66%;
+.menu {
+width:100%;
 }
 
-#absoluteurl { 
-    display: inline;
+.info ul {
+    list-style-type: none;
+    overflow: hidden;
+    width: 100%;
+    display:inline;
 }
 
-#rights { 
-    display: inline;
+.info li {
+      display:block;
+      padding: 0.5em;
+      text-align: center;
 }
 
-#lastupdate { 
-    display: inline;
+.info {
+      width:100%;
+      }
+
+.odd div {
+    display:block;
+text-align: center;
 }
 
-#credits { 
-    display: inline;
+.even div {
+    display:block;
+text-align: center;
 }
 
-#main {
-    max-width: 1500px;    
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: left;
+.lang {width: 20%;}
+.lang li {width: 50%;}
+.root {width: 80%;}
+.root li {width: 12.5%;}
+.breadcrumbs {width: 80%}
+.breadcrumbs li {width: 12.5%;}
+.share {width: 20%;}
+.share li {width: 33.33%;}
+.news {width: 80%;}
+.news li {width: 12.5%;}
+.push {width: 100%;}
+.push li {width: 33.33%;}
+.sub {width: 20%;}
+.sub li {width: 100%;}
+.main {width: 80%;}
+.title {width: 100%;}
+.content {width: 100%;}
+.admin {width: 100%;}
+.admin li {width: 10%;}
+.about {width: 100%;}
+.about li {width: 33.33%;}
+.even {float: right;}
+.odd {float: left;}
+
+@media only screen and (max-width: 600px) {
+.lang {width: 100%;}
+.root {display: none;}
+.breadcrumbs {width: 100%}
+.breadcrumbs li {width: 100%;}
+.share {width: 100%;}
+.news {display: none;}
+.push {width: 100%;}
+.push li {width: 100%;}
+.sub {width: 100%;}
+.sub li {width: 50%;}
+.main {width: 100%;}
+.admin {width: 100%;}
+.admin li {width: 20%;}
+.about {width: 100%;}
+.about li {width: 50%;}
+.even {float: none; }
+.odd {float: none; }
 }
 
-#block1 {
-    max-width: 1500px;    
+@media only screen and (min-width: 1200px) {
+.lang {width: 16.66%;}
+.lang li {width: 50%;}
+.root {width: 83.33%;}
+.root li {width: 10%;}
+.breadcrumbs {width: 83.33%}
+.breadcrumbs li {width: 10%;}
+.share {width: 16.66%;}
+.share li {width: 33.33%;}
+.news {width: 83.33%;}
+.news li {width: 10.0%;}
+.push {width: 100.00%;}
+.push li {width: 33.33%;}
+.sub {width: 16.66%;}
+.sub li {width: 100%;}
+.main {width: 75%;}
+.admin {width: 8.33%;}
+.admin li {width: 100%;}
+.title {width: 100%;}
+.content {width: 100%;}
+.about {width: 100%;}
+.about li {width: 16.66%;}
 }
-
-#block2 {
-    max-width: 750px;    
-}
-
-#block3 {
-    max-width: 1500px;    
-}
-
-#block4 {
-    max-width: 750px;    
-}
-
-#block5 {
-    max-width: 1000px;    
-}
-

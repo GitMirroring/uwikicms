@@ -55,6 +55,64 @@
   </head>
   <body>
 
+    <div class="page">
+      <div class="lang">
+        <div class="menu">
+          <ul>
+<?php foreach ($this->get_translated() as $lang) { ?>
+            <li><a href="<?php echo $this->get_translate_url($lang); ?>" hreflang="<?php echo $lang; ?>"><img src="<?php echo $this->get_images_dir()."/flag_".$lang.".png"; ?>" width="<?php echo $this->get_lang_width(); ?>" height="<?php echo $this->get_lang_height(); ?>" alt="<?php echo $this->translate("view_lang_".$lang); ?>" title="<?php echo $this->translate("view_lang_".$lang); ?>" /></a></li>
+<?php } ?>
+           </ul>
+         </div>
+      </div>
+
+      <div class="lang">
+        <div class="menu">
+          <ul>
+            <li>TODO root</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="share">
+        <div class="menu">
+          <ul>
+<?php if ($this->need_rss()) { ?>
+            <li><a href="<?php echo $this->get_rss_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/rss.png" width="<?php echo $this->get_rss_width(); ?>" height="<?php echo $this->get_rss_height(); ?>" alt="<?php echo sprintf($this->translate("rss"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("rss_about"),$this->get_title()); ?>" /></a></li>
+<?php } ?>
+<?php if ($this->need_share()) { ?>
+            <li><a href="<?php echo $this->get_facebook_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/facebook.png" width="<?php echo $this->get_facebook_width(); ?>" height="<?php echo $this->get_facebook_height(); ?>" alt="<?php echo sprintf($this->translate("facebook"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("facebook_about"),$this->get_title()); ?>" /></a></li>
+            <li><a href="<?php echo $this->get_twitter_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/twitter.png" width="<?php echo $this->get_twitter_width(); ?>" height="<?php echo $this->get_twitter_height(); ?>" alt="<?php echo sprintf($this->translate("twitter"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("twitter_about"),$this->get_title()); ?>" /></a></li>
+<?php } ?>
+          </ul>
+        </div>
+      </div>
+
+      <div class="breadcrumbs">
+        <div class="menu">
+          <ul>
+<?php foreach ($this->get_parents() as $parent) { ?>
+            <li><a href="<?php echo $this->make_url($parent["path"]); ?>">
+<?php
+   if ($parent["title"]) {
+     echo uwc_format_text_to_html($parent["title"]);
+   } else {
+     echo $this->translate("no_title");
+   }
+?></li>
+<?php } ?>
+          </ul>
+        </div>
+      </div>
+
+      <div class="title">
+        <div class="content">
+          <h1><?php echo $this->get_title(); ?></h1>
+        </div>
+      </div>
+
+    </div>
+
     <div id="main">
     <div id="block1" class="block">
 
