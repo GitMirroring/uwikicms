@@ -99,116 +99,38 @@
    } else {
      echo $this->translate("no_title");
    }
-?></li>
+?></a></li>
 <?php } ?>
           </ul>
         </div>
       </div>
 
-      <div class="title">
-        <div class="content">
-          <h1><?php echo $this->get_title(); ?></h1>
+      <div class="title <?php echo $this->get_status_style(); ?>">
+        <h1><?php echo $this->get_title(); ?></h1>
+      </div>
+
+      <div class="push">
+        <div class="menu">
+          <ul>
+            <li>Sponsor 1</li>
+            <li>Sponsor 2</li>
+            <li>Sponsor 3</li>
+          </ul>
         </div>
       </div>
 
-    </div>
-
-    <div id="main">
-    <div id="block1" class="block">
-
-    <div id="title" class="default">
-    <h1><?php echo $this->get_title(); ?></h1>
-    </div>
-
-    </div>
-
-    <div id="block2" class="block">
-
-    <div id="control" class="box menu">
-
-    <?php if ($this->need_control_focus()) { ?>
-    <div id="controlfocus"><?php echo $this->get_control_focus(); ?></div>
-    <?php } ?>
-
-    <?php if ($this->need_nav()) { ?>
-    <div id="nav">
-    <span class="textmode"> [ </span>
-
-    <?php if ($this->need_home()) { ?>
-    <a href="<?php echo $this->make_url($this->get_home_path()); ?>"><img src="<?php echo $this->get_images_dir(); ?>/home.png" width="<?php echo $this->get_arrow_width(); ?>" height="<?php echo $this->get_arrow_height(); ?>" alt="<?php echo sprintf($this->translate("home"),$this->get_home_title()); ?>" title="<?php echo $this->get_home_title(); ?>" class="msiehackbox" /></a>
-    <?php } ?>
-
-    <?php if ($this->need_prev()) { ?>
-    <span class="textmode"> | </span><a href="<?php echo $this->make_url($this->get_prev_path()); ?>"><img src="<?php echo $this->get_images_dir(); ?>/arrow_left.png" width="<?php echo $this->get_arrow_width(); ?>" height="<?php echo $this->get_arrow_height(); ?>" alt="<?php echo sprintf($this->translate("prev"),$this->get_prev_title()); ?>" title="<?php echo $this->get_prev_title(); ?>" class="msiehackbox" /></a>
-    <?php } ?>
-
-    <?php if ($this->need_up()) { ?>
-    <span class="textmode"> | </span><a href="<?php echo $this->make_url($this->get_up_path()); ?>"><img src="<?php echo $this->get_images_dir(); ?>/arrow_up.png" width="<?php echo $this->get_arrow_width(); ?>" height="<?php echo $this->get_arrow_height(); ?>" alt="<?php echo sprintf($this->translate("up"),$this->get_up_title()); ?>" title="<?php echo $this->get_up_title(); ?>" class="msiehackbox" /></a>
-    <?php } ?>
-
-    <?php if ($this->need_next()) { ?>
-    <span class="textmode"> | </span><a href="<?php echo $this->make_url($this->get_next_path()); ?>"><img src="<?php echo $this->get_images_dir(); ?>/arrow_right.png" width="<?php echo $this->get_arrow_width(); ?>" height="<?php echo $this->get_arrow_height(); ?>" alt="<?php echo sprintf($this->translate("next"),$this->get_next_title()); ?>" title="<?php echo $this->get_next_title(); ?>" class="msiehackbox" /></a>
-    <?php } ?>
-
-    <?php if ($this->need_rss()) { ?>
-    <?php if ($this->need_home() || $this->need_prev() || $this->need_up() || $this->need_next()) { ?><span class="textmode"> | </span><?php } ?>
-    <a href="<?php echo $this->get_rss_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/rss.png" width="<?php echo $this->get_rss_width(); ?>" height="<?php echo $this->get_rss_height(); ?>" alt="<?php echo sprintf($this->translate("rss"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("rss_about"),$this->get_title()); ?>" class="msiehackbox" /></a>
-    <?php } ?>
-    <?php if ($this->need_share()) { ?>
-<?php if ($this->need_home() || $this->need_prev() || $this->need_up() || $this->need_next() || $this->need_rss()) { ?><span class="textmode"> | </span><?php } ?>
-    </span><a href="<?php echo $this->get_facebook_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/facebook.png" width="<?php echo $this->get_facebook_width(); ?>" height="<?php echo $this->get_facebook_height(); ?>" alt="<?php echo sprintf($this->translate("facebook"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("facebook_about"),$this->get_title()); ?>" class="msiehackbox" /></a>
-    <span class="textmode"> | </span><a href="<?php echo $this->get_twitter_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/twitter.png" width="<?php echo $this->get_twitter_width(); ?>" height="<?php echo $this->get_twitter_height(); ?>" alt="<?php echo sprintf($this->translate("twitter"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("twitter_about"),$this->get_title()); ?>" class="msiehackbox" /></a>
-    <?php } ?>
-    <?php if ($this->need_pinterest()) { ?>
-    <span class="textmode"> | </span><a href="<?php echo $this->get_pinterest_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/pinterest.png" width="<?php echo $this->get_pinterest_width(); ?>" height="<?php echo $this->get_pinterest_height(); ?>" alt="<?php echo sprintf($this->translate("pinterest"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("pinterest_about"),$this->get_title()); ?>" class="msiehackbox" /></a>
-    <?php } ?>
-
-    <span class="textmode"> ] </span>
-    </div>
-    <?php } ?>
-
-    <?php $langs=$this->get_translated();
-if (count($langs)>0) {
-  $first=true; ?>
-    <div id="langs">
-    <span class="textmode"> [ </span>
-    <?php foreach ($langs as $lang) {
-       if (!$first) { ?>
-      <span class="textmode"> | </span>
-    <?php }
-      $first=false; ?>
-      <a href="<?php echo $this->get_translate_url($lang); ?>" hreflang="<?php echo $lang; ?>"><img src="<?php echo $this->get_images_dir()."/flag_".$lang.".png"; ?>" width="<?php echo $this->get_lang_width(); ?>" height="<?php echo $this->get_lang_height(); ?>" alt="<?php echo $this->translate("view_lang_".$lang); ?>" title="<?php echo $this->translate("view_lang_".$lang); ?>" class="msiehackbox" /></a>
-    <?php } ?>
-    <span class="textmode"> ] </span>
-    </div>
-    <?php } ?>
-
-    <?php if ($this->need_parents()) { ?>
-    <div id="parents">
-    <?php foreach ($this->get_parents() as $parent) { ?>
-    <a href="<?php echo $this->make_url($parent["path"]); ?>">
-<?php
-   if ($parent["title"]) {
-     echo uwc_format_text_to_html($parent["title"]);
-   } else {
-     echo $this->translate("no_title");
-   }
-?>
-    </a> &gt;
-    <?php } ?>
-    <?php echo $this->get_title(); ?>
-    </div>
-    <?php } ?>
-
-    <?php if ($this->need_children()) {?>
-    <div id="children">
-    <ul>
-    <?php foreach ($this->get_children() as $child) { ?>
-      <li> <a href="<?php echo $this->make_url($child["path"]);?>">
+      <div class="sub">
+        <div class="menu">
+          <ul>
+            <?php foreach ($this->get_children() as $child) { ?>
+            <li><a href="<?php echo $this->make_url($child["path"]);?>">
 <?php
    if ($child["image_id"] && $child["image_preview_w"] && $child["image_preview_h"] && $child["title"]) {
 ?>
-<img src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo (int) ($child["image_preview_w"]/3.16); ?>" height="<?php echo (int) ($child["image_preview_h"]/3.16); ?>"></img>
+              <div class="preview">
+                <img class="preview" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo (int) ($child["image_preview_w"]/3.16); ?>" height="<?php echo (int) ($child["image_preview_h"]/3.16); ?>"></img>
+              </div>
+              <div class="legend">
 <?php
    }
    if ($child["title"]) {
@@ -217,46 +139,9 @@ if (count($langs)>0) {
      echo $this->translate("no_title");
    }
 ?>
-       </a></li>
-    <?php } ?>
-    </ul>
-    </div>
-    <?php } ?>
-
-    <?php if ($this->need_news()) {?>
-    <div id="news">
-    <ul>
-    <?php foreach ($this->get_news() as $news) { ?>
-      <li> <a href="<?php echo $this->make_url($news["path"]);?>">
-<?php
-   if ($news["title"]) {
-     echo uwc_format_text_to_html($news["title"]);
-   } else {
-     echo $this->translate("no_title");
-   }
-?>
-       </a></li>
-    <?php } ?>
-    </ul>
-    </div>
-    <?php } ?>
-
-    <?php if ($this->need_google()) {?>
-    <div id="google">
-       <form action="https://www.google.com/search" method="get" id="google_form">
-       <p>
-	    <input type="hidden" id="google_ie" name="ie" value="latin1" />
-	    <input type="hidden" id="google_as_dt" name="as_dt" value="i" />
-	    <input type="hidden" id="google_as_sitesearch" name="as_sitesearch" value="<?php echo $this->get_domain_name(); ?>" />
-	    <input type="text" size="16" maxlength="192" id="google_q" name="q" />
-	    <input type="submit" id="google_search" name="search" value="<?php echo $this->translate("google_search"); ?>" />
-       </p>
-        </form>
-    </div>
-    <?php } ?>
-
-    </div>
-
-    </div>
-
-    <div id="block3" class="block">
+              </div>
+            </a></li>
+<?php } ?>
+          </ul>
+        </div>
+      </div>

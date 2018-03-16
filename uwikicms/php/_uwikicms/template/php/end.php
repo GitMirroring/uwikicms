@@ -19,7 +19,7 @@
  MA  02110-1301  USA
 */
 ?>
-  </div>
+    </div>
 
   <div id="block4" class="block">
   <div id="actions" class="box admin">
@@ -33,13 +33,13 @@
   <?php if ($this->need_action_help()) { ?>
      <li><a href="<?php echo $this->get_help_url(); ?>"><?php echo $this->translate("action_help"); ?></a></li>
   <?php } ?>
-  <?php if ($this->need_action_root()) { ?>     
+  <?php if ($this->need_action_root()) { ?>
     <li><a href="<?php echo $this->make_url(""); ?>"><?php echo $this->translate("action_root"); ?></a></li>
-<?php } ?>	
+<?php } ?>
     <li>
   <?php if ($this->get_user_id()) { ?>
   <a href="<?php echo $this->get_logout_url(); ?>"><?php
-       echo sprintf($this->translate("action_logout"), $this->get_user_label()); 
+       echo sprintf($this->translate("action_logout"), $this->get_user_label());
        ?></a>
 <?php
    } else {

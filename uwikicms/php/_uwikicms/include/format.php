@@ -150,9 +150,9 @@ function uwc_format_html_for_img_link_preview($url_page,$url,$url_preview,$w,$h,
     $longdesc=uwc_format_text_to_html($longdesc);
 
     if (!$url) {
-        $html="<div class=\"image $style\"><div><a href=\"$url_page\"><img src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\" class=\"msiehackimage\" /></a></div><div>$longdesc</div></div>\n";
+        $html="\n<div class=\"$style\"><ul><li><div class=\"preview\"><a href=\"$url_page\"><img class=\"preview\" src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\"></img></a></div><div class=\"legend\">$longdesc</div></li></ul></div>\n\n";
     } else {
-        $html="<div class=\"image $style\"><div><a href=\"$url_page\"><img src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\" class=\"msiehackimage\" /></a></div><div><a href=\"$url\" title=\"$alt\">$longdesc</a></div></div>\n";
+        $html="\n<div class=\"$style\"><ul><li><div class=\"preview\"><a href=\"$url_page\"><img class=\"preview\" src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\"></img></a></div><div class=\"legend\"><a href=\"$url\">$longdesc</a></div></li></ul></div>\n\n";
     }
 
     return $html;
