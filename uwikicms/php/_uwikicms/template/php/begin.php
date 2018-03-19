@@ -66,27 +66,36 @@
          </div>
       </div>
 
-      <div class="lang">
+      <div class="spacer"></div>
+
+      <div class="root">
         <div class="menu">
           <ul>
-            <li>TODO root</li>
+            <?php foreach ($this->get_root() as $child) { ?>
+            <li><a href="<?php echo $this->make_url($child["path"]);?>">
+<?php
+   if ($child["image_id"] && $child["image_preview_w"] && $child["image_preview_h"] && $child["title"]) {
+?>
+              <div class="preview">
+                <img class="preview" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo (int) ($child["image_preview_w"]/3.16); ?>" height="<?php echo (int) ($child["image_preview_h"]/3.16); ?>"></img>
+              </div>
+              <div class="legend">
+<?php
+   }
+   if ($child["title"]) {
+     echo uwc_format_text_to_html($child["title"]);
+   } else {
+     echo $this->translate("no_title");
+   }
+?>
+              </div>
+            </a></li>
+<?php } ?>
           </ul>
         </div>
       </div>
 
-      <div class="share">
-        <div class="menu">
-          <ul>
-<?php if ($this->need_rss()) { ?>
-            <li><a href="<?php echo $this->get_rss_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/rss.png" width="<?php echo $this->get_rss_width(); ?>" height="<?php echo $this->get_rss_height(); ?>" alt="<?php echo sprintf($this->translate("rss"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("rss_about"),$this->get_title()); ?>" /></a></li>
-<?php } ?>
-<?php if ($this->need_share()) { ?>
-            <li><a href="<?php echo $this->get_facebook_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/facebook.png" width="<?php echo $this->get_facebook_width(); ?>" height="<?php echo $this->get_facebook_height(); ?>" alt="<?php echo sprintf($this->translate("facebook"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("facebook_about"),$this->get_title()); ?>" /></a></li>
-            <li><a href="<?php echo $this->get_twitter_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/twitter.png" width="<?php echo $this->get_twitter_width(); ?>" height="<?php echo $this->get_twitter_height(); ?>" alt="<?php echo sprintf($this->translate("twitter"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("twitter_about"),$this->get_title()); ?>" /></a></li>
-<?php } ?>
-          </ul>
-        </div>
-      </div>
+      <div class="spacer"></div>
 
       <div class="breadcrumbs">
         <div class="menu">
@@ -105,6 +114,8 @@
         </div>
       </div>
 
+      <div class="spacer"></div>
+
       <div class="title <?php echo $this->get_status_style(); ?>">
         <h1><?php echo $this->get_title(); ?></h1>
       </div>
@@ -118,6 +129,8 @@
           </ul>
         </div>
       </div>
+
+      <div class="spacer"></div>
 
       <div class="sub">
         <div class="menu">

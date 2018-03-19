@@ -26,6 +26,7 @@ class UWC_Content {
     var $updated=false;
     var $data_exists=false;
     var $children_updated=false;
+    var $root_updated=false;
     var $news_updated=false;
     var $rss_updated=false;
     var $tree_updated=false;
@@ -166,6 +167,35 @@ class UWC_Content {
             $this->children=array();
             foreach ($children as $child) {
                 array_push($this->children,
+                           array_merge($child,
+                                       $this->get_random_image_for_path($child["path"])));
+            }
+        }
+    }
+
+    function update_root_data() {
+        if (!$this->root_updated) {
+            $this->root_updated=true;
+            $root=array();
+            if (!$this->path) {
+                // Return empty root on the root menu (appears in children)
+                $this->root=$root;
+                return;
+            }
+            if ($this->get_user_status()==2) {
+                $this->data->select_content_children_by_path_lang_status_and_domain_regex("",$this->lang,$this->get_user_status(),$this->get_user_domain_regex());
+            } else {
+                $this->data->select_content_children_by_path_lang_and_status("",$this->lang,$this->get_user_status());
+            }
+            while ($row=$this->data->query_select_fetch_row()) {
+                array_push($root,
+                           array("path"=>$row["content_path"],
+                                 "title"=>$row["content_title"]));
+            }
+            $this->data->query_select_free();
+            $this->root=array();
+            foreach ($root as $child) {
+                array_push($this->root,
                            array_merge($child,
                                        $this->get_random_image_for_path($child["path"])));
             }
@@ -420,6 +450,11 @@ class UWC_Content {
     function get_children() {
         $this->update_children_data();
         return $this->children;
+    }
+
+    function get_root() {
+        $this->update_root_data();
+        return $this->root;
     }
 
     function get_news($news_max_nb, $news_max_age) {
