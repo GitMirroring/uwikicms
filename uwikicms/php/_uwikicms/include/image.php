@@ -24,6 +24,7 @@ define("UWC_IMAGE_PREVIEW_URL","%s/img-%06d-preview.jpeg");
 define("UWC_IMAGE_FULL_URL","%s/img-%06d.jpeg");
 
 define("UWC_IMAGE_TMP_PATH",sprintf("%s/../tmp",dirname(__FILE__)));
+define("UWC_IMAGE_ICON_SURFACE",64*64);
 define("UWC_IMAGE_PREVIEW_SURFACE",160*120);
 define("UWC_IMAGE_FULLSCALED_SURFACE",640*480);
 define("UWC_IMAGE_FULLSCALED_LIMIT",801*601);
@@ -412,4 +413,9 @@ function uwc_image_prepare_sql($imagefile) {
     return array_merge($sql_data_full,$sql_data_preview);
 }
 
+function uwc_preview_to_icon_size($preview_size) {
+    $coef=sqrt((UWC_IMAGE_PREVIEW_SURFACE)/(UWC_IMAGE_ICON_SURFACE));
+    $icon_size=(int) ($preview_size/$coef);
+    return $icon_size;
+}
 ?>

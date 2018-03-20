@@ -129,11 +129,15 @@ class UWC_Content {
                 $id=(int) $row["image_id"];
                 $preview_w=(int) $row["image_preview_w"];
                 $preview_h=(int) $row["image_preview_h"];
+                $icon_w=uwc_preview_to_icon_size($preview_w);
+                $icon_h=uwc_preview_to_icon_size($preview_h);
                 $url=uwc_image_make_preview_url($path,$id);
                 $item = array("image_id"=>$id,
                               "image_preview_url"=>$url,
                               "image_preview_w"=>$preview_w,
-                              "image_preview_h"=>$preview_h);
+                              "image_preview_h"=>$preview_h,
+                              "image_icon_w"=>$icon_w,
+                              "image_icon_h"=>$icon_h);
                 array_push($images, $item);
             }
             $this->data->query_select_free();

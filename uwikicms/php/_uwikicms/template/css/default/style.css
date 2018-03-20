@@ -82,3 +82,51 @@ background-color: grey;
       border-color: black;
       background-color: white;
 }
+
+.menu a {
+      color: white;
+      background-color: transparent;
+      text-decoration: none;
+}
+
+.menu a:active {
+      color: grey;
+      background-color: transparent;
+      text-decoration: none;
+}
+
+.menu a:visited {
+      color: black;
+      background-color: transparent;
+      text-decoration: none;
+}
+
+.menu a:hover {
+      color: white;
+      background-color: transparent;
+      text-decoration: none;
+}
+
+.content a {
+      color: white;
+      background-color: transparent;
+      text-decoration: none;
+}
+
+.content a:active {
+      color: grey;
+      background-color: transparent;
+      text-decoration: none;
+}
+
+.content a:visited {
+      color: black;
+      background-color: transparent;
+      text-decoration: none;
+}
+
+.content a:hover {
+      color: white;
+      background-color: transparent;
+      text-decoration: none;
+}

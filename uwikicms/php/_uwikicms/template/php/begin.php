@@ -74,12 +74,12 @@
             <?php foreach ($this->get_root() as $child) { ?>
             <li><a href="<?php echo $this->make_url($child["path"]);?>">
 <?php
-   if ($child["image_id"] && $child["image_preview_w"] && $child["image_preview_h"] && $child["title"]) {
+   if ($child["image_id"] && $child["image_icon_w"] && $child["image_icon_h"] && $child["title"]) {
 ?>
-              <div class="preview">
-                <img class="preview" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo (int) ($child["image_preview_w"]/3.16); ?>" height="<?php echo (int) ($child["image_preview_h"]/3.16); ?>"></img>
+              <div class="icon">
+                <img class="icon" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo $child["image_icon_w"]; ?>" height="<?php echo $child["image_icon_h"]; ?>"></img>
               </div>
-              <div class="legend">
+              <div class="label">
 <?php
    }
    if ($child["title"]) {
@@ -116,7 +116,7 @@
 
       <div class="spacer"></div>
 
-      <div class="title <?php echo $this->get_status_style(); ?>">
+      <div class="title content <?php echo $this->get_status_style(); ?>">
         <h1><?php echo $this->get_title(); ?></h1>
       </div>
 
@@ -138,12 +138,12 @@
             <?php foreach ($this->get_children() as $child) { ?>
             <li><a href="<?php echo $this->make_url($child["path"]);?>">
 <?php
-   if ($child["image_id"] && $child["image_preview_w"] && $child["image_preview_h"] && $child["title"]) {
+   if ($child["image_id"] && $child["image_icon_w"] && $child["image_icon_h"] && $child["title"]) {
 ?>
-              <div class="preview">
-                <img class="preview" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo (int) ($child["image_preview_w"]/3.16); ?>" height="<?php echo (int) ($child["image_preview_h"]/3.16); ?>"></img>
+              <div class="icon">
+                <img class="icon" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo $child["image_icon_w"]; ?>" height="<?php echo $child["image_icon_h"]; ?>"></img>
               </div>
-              <div class="legend">
+              <div class="label">
 <?php
    }
    if ($child["title"]) {
