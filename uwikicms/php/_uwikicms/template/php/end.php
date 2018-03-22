@@ -21,31 +21,9 @@
 ?>
     </div>
 
-      <div class="spacer"></div>
-
-      <div class="share">
-        <div class="menu">
-          <ul>
-<?php if ($this->need_rss()) { ?>
-            <li><a href="<?php echo $this->get_rss_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/rss.png" width="<?php echo $this->get_rss_width(); ?>" height="<?php echo $this->get_rss_height(); ?>" alt="<?php echo sprintf($this->translate("rss"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("rss_about"),$this->get_title()); ?>" /></a></li>
-<?php } ?>
-<?php if ($this->need_share()) { ?>
-            <li><a href="<?php echo $this->get_facebook_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/facebook.png" width="<?php echo $this->get_facebook_width(); ?>" height="<?php echo $this->get_facebook_height(); ?>" alt="<?php echo sprintf($this->translate("facebook"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("facebook_about"),$this->get_title()); ?>" /></a></li>
-            <li><a href="<?php echo $this->get_twitter_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/twitter.png" width="<?php echo $this->get_twitter_width(); ?>" height="<?php echo $this->get_twitter_height(); ?>" alt="<?php echo sprintf($this->translate("twitter"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("twitter_about"),$this->get_title()); ?>" /></a></li>
-<?php } ?>
-          </ul>
-        </div>
-      </div>
-
-  <div id="block4" class="block">
-  <div id="actions" class="box admin">
-
-    <?php if ($this->need_actions_focus()) { ?>
-    <div id="actionsfocus"><?php echo $this->get_actions_focus(); ?></div>
-    <?php } ?>
-
-  <div id="actionslist">
-  <ul>
+<div class="admin">
+<div class="menu">
+<ul>
   <?php if ($this->need_action_help()) { ?>
      <li><a href="<?php echo $this->get_help_url(); ?>"><?php echo $this->translate("action_help"); ?></a></li>
   <?php } ?>
@@ -115,42 +93,60 @@
 <?php if ($this->need_action_renum()) { ?>
      <li><a href="<?php echo $this->get_renumform_url(); ?>"><?php echo $this->translate("action_renum"); ?></a></li>
 <?php } ?>
-  </ul>
 <?php if ($this->need_action_new()) { ?>
+  <li>
   <form method="post" action="<?php echo $this->get_new_url(); ?>">
   <input type="hidden" name="path" value="<?php echo $this->get_path(); ?>" />
   <input type="text" name="page" size="8" maxlength="32" value="" class="edit" />
   <input type="submit" name="submit" value="<?php echo $this->translate("action_new"); ?>" class="button" />
   </form>
+  </li>
 <?php } ?>
+  </ul>
   </div>
   </div>
 
-  </div>
+      <div class="spacer"></div>
 
-  <div id="block5" class="block">
+      <div class="share">
+        <div class="menu">
+          <ul>
+<?php if ($this->need_rss()) { ?>
+            <li><a href="<?php echo $this->get_rss_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/rss.png" width="<?php echo $this->get_rss_width(); ?>" height="<?php echo $this->get_rss_height(); ?>" alt="<?php echo sprintf($this->translate("rss"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("rss_about"),$this->get_title()); ?>" /></a></li>
+<?php } ?>
+<?php if ($this->need_share()) { ?>
+            <li><a href="<?php echo $this->get_facebook_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/facebook.png" width="<?php echo $this->get_facebook_width(); ?>" height="<?php echo $this->get_facebook_height(); ?>" alt="<?php echo sprintf($this->translate("facebook"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("facebook_about"),$this->get_title()); ?>" /></a></li>
+            <li><a href="<?php echo $this->get_twitter_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/twitter.png" width="<?php echo $this->get_twitter_width(); ?>" height="<?php echo $this->get_twitter_height(); ?>" alt="<?php echo sprintf($this->translate("twitter"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("twitter_about"),$this->get_title()); ?>" /></a></li>
+<?php } ?>
+          </ul>
+        </div>
+      </div>
 
-  <div id="infos" class="box system">
-    <div id="credits">
+      <div class="spacer"></div>
+
+  <div class="about">
+  <div class="info">
+  <ul>
+    <li>
     <?php echo $this->translate2("page_generated_by_uwikicms", $this->conf->version,$this->today()); ?>
-    </div>
+    </li>
     <?php if ($this->need_rights()) { ?>
-    <div id="rights">
+    <li>
     <?php echo $this->get_rights(); ?>
-    </div>
+    </li>
     <?php } ?>
     <?php if ($this->need_last_update()) { ?>
-    <div id="lastupdate">
+    <li>
     <?php echo $this->get_last_update(); ?>
-    </div>
+    </li>
     <?php } ?>
     <?php if ($this->need_absolute_url()) { ?>
-    <div id="absoluteurl">
+    <li>
       <?php echo $this->translate("source"); ?>
       <a href="<?php echo $this->get_absolute_url(); ?>"><?php echo $this->get_absolute_url_clean(); ?></a>
-    </div>
+    </li>
     <?php } ?>
-  </div>
+  </ul>
 
   </div>
   </div>

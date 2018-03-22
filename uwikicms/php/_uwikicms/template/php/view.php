@@ -19,6 +19,6 @@
   MA  02110-1301  USA
 */
 ?>
-      <div class="main <?php echo $this->get_status_style(); ?>">
+      <div class="<?php echo $this->get_status_style(); ?>">
 <?php echo $this->get_text(); ?>
       </div>

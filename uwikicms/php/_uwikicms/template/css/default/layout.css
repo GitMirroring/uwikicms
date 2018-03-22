@@ -51,7 +51,35 @@ display:block;
     text-align: center;
 }
 
+.menu {
+width: 100%;
+}
+
 .menu div {
+width:100%;
+text-align: center;
+}
+
+.info ul {
+    list-style-type: none;
+    overflow: hidden;
+    width: 100%;
+    display:inline;
+}
+
+.info li {
+display:block;
+    padding: 0.5em;
+    border-color: transparent;
+    border-width: 1px;
+    text-align: center;
+}
+
+.info {
+width: 100%;
+}
+
+.info div {
 width:100%;
 text-align: center;
 }
@@ -142,27 +170,6 @@ width: 75%;
 float: none;
 text-align: center;
 }
-
-.menu {
-width:100%;
-}
-
-.info ul {
-    list-style-type: none;
-    overflow: hidden;
-    width: 100%;
-    display:inline;
-}
-
-.info li {
-      display:block;
-      padding: 0.5em;
-      text-align: center;
-}
-
-.info {
-      width:100%;
-      }
 
 .odd div {
     display:block;

@@ -29,8 +29,28 @@ background-color: black;
 }
 
 .info {
-      color: white;
-      background-color: black;
+      color: black;
+      background-color: white;
+}
+
+.info a {
+      color: black;
+      background-color: white;
+}
+
+.info a:active {
+      color: black;
+      background-color: white;
+}
+
+.info a:visited {
+      color: black;
+      background-color: white;
+}
+
+.info a:hover {
+      color: black;
+      background-color: white;
 }
 
 .status0 {
