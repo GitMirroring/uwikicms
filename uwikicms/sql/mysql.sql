@@ -96,4 +96,9 @@ CREATE INDEX uwikicms_legend_idx_image_id ON uwikicms_legend (legend_image_id);
 
 CREATE INDEX uwikicms_legend_idx_lang ON uwikicms_legend (legend_lang);
 
-
+DROP TABLE IF EXISTS uwikicms_promote;
+CREATE TABLE uwikicms_promote (
+	promote_content_path CHAR(191) NOT NULL,
+	promote_site_dbprefix CHAR(127) NOT NULL,
+	PRIMARY KEY (promote_content_path, promote_site_dbprefix)
+);
