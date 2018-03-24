@@ -87,7 +87,7 @@
                 <img class="icon" src="<?php echo $item[image_preview_url]; ?>" alt="<?php echo $item["title"]; ?>" title="<?php echo $item["title"]; ?>" width="<?php echo $item["image_icon_w"]; ?>" height="<?php echo $item["image_icon_h"]; ?>" />
               </div>
 <?php } ?>
-              <div class="label">
+              <div class="label"><p>
 <?php
    if ($item["title"]) {
      echo uwc_format_text_to_html($item["title"]);
@@ -95,7 +95,7 @@
      echo $this->translate("no_title");
    }
 ?>
-              </div>
+              </p></div>
             </a></li>
 <?php } ?>
           </ul>
@@ -116,7 +116,7 @@
                 <img class="icon" src="<?php echo $parent[image_preview_url]; ?>" alt="<?php echo $parent["title"]; ?>" title="<?php echo $parent["title"]; ?>" width="<?php echo $parent["image_icon_w"]; ?>" height="<?php echo $parent["image_icon_h"]; ?>" />
               </div>
 <?php } ?>
-              <div class="label">
+              <div class="label"><p>
 <?php
    if ($parent["title"]) {
      echo uwc_format_text_to_html($parent["title"]);
@@ -124,7 +124,7 @@
      echo $this->translate("no_title");
    }
 ?>
-              </div>
+              </p></div>
             </a></li>
 <?php } ?>
           </ul>
@@ -158,7 +158,7 @@
                 <img class="icon" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo $child["image_icon_w"]; ?>" height="<?php echo $child["image_icon_h"]; ?>" />
               </div>
 <?php } ?>
-              <div class="label">
+              <div class="label"><p>
 <?php
    if ($child["title"]) {
      echo uwc_format_text_to_html($child["title"]);
@@ -166,7 +166,7 @@
      echo $this->translate("no_title");
    }
 ?>
-              </div>
+              </p></div>
             </a></li>
 <?php } ?>
           </ul>
