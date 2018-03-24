@@ -56,18 +56,16 @@ var $nocache_regex = "/(metaserver|start)\$/"; // pages matching this will not b
 
 var $debug = true; // setup by ./configure
 
-var $arrow_width=16; // icon size
-var $arrow_height=16; // icon size
-var $lang_width=24; // icon size
-var $lang_height=16; // icon size
-var $rss_width=16; // icon size
-var $rss_height=16; // icon size
-var $facebook_width=16; // icon size
-var $facebook_height=16; // icon size
-var $twitter_width=16; // icon size
-var $twitter_height=16; // icon size
-var $pinterest_width=16; // icon size
-var $pinterest_height=16; // icon size
+var $lang_width=78; // icon size
+var $lang_height=52; // icon size
+var $rss_width=64; // icon size
+var $rss_height=64; // icon size
+var $facebook_width=64; // icon size
+var $facebook_height=64; // icon size
+var $twitter_width=64; // icon size
+var $twitter_height=64; // icon size
+var $pinterest_width=64; // icon size
+var $pinterest_height=64; // icon size
 
 var $news_max_nb = 3; // max number of news (RSS within HTML)
 var $news_max_age = 92; // max age of news (RSS within HTML) in days
