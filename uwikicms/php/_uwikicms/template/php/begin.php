@@ -71,19 +71,26 @@
       <div class="root">
         <div class="menu">
           <ul>
-            <?php foreach ($this->get_root() as $child) { ?>
-            <li><a href="<?php echo $this->make_url($child["path"]);?>">
+            <?php $root=$this->get_root();
+  if (count($root)==0) {
+    $root=$this->get_promote();
+  }
+  if (count($root)==0) {
+    $root=$this->get_news();
+  }
+  foreach ($root as $item) { ?>
+            <li><a href="<?php echo $this->make_url($item["path"]);?>">
 <?php
-   if ($child["image_id"] && $child["image_icon_w"] && $child["image_icon_h"] && $child["title"]) {
+   if ($item["image_id"] && $item["image_icon_w"] && $item["image_icon_h"] && $item["title"]) {
 ?>
               <div class="icon">
-                <img class="icon" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo $child["image_icon_w"]; ?>" height="<?php echo $child["image_icon_h"]; ?>"></img>
+                <img class="icon" src="<?php echo $item[image_preview_url]; ?>" alt="<?php echo $item["title"]; ?>" title="<?php echo $item["title"]; ?>" width="<?php echo $item["image_icon_w"]; ?>" height="<?php echo $item["image_icon_h"]; ?>" />
               </div>
+<?php } ?>
               <div class="label">
 <?php
-   }
-   if ($child["title"]) {
-     echo uwc_format_text_to_html($child["title"]);
+   if ($item["title"]) {
+     echo uwc_format_text_to_html($item["title"]);
    } else {
      echo $this->translate("no_title");
    }
@@ -100,15 +107,25 @@
       <div class="breadcrumbs">
         <div class="menu">
           <ul>
-<?php foreach ($this->get_parents() as $parent) { ?>
-            <li><a href="<?php echo $this->make_url($parent["path"]); ?>">
+            <?php foreach ($this->get_parents() as $parent) { ?>
+            <li><a href="<?php echo $this->make_url($parent["path"]);?>">
+<?php
+   if ($parent["image_id"] && $parent["image_icon_w"] && $parent["image_icon_h"] && $parent["title"]) {
+?>
+              <div class="icon">
+                <img class="icon" src="<?php echo $parent[image_preview_url]; ?>" alt="<?php echo $parent["title"]; ?>" title="<?php echo $parent["title"]; ?>" width="<?php echo $parent["image_icon_w"]; ?>" height="<?php echo $parent["image_icon_h"]; ?>" />
+              </div>
+<?php } ?>
+              <div class="label">
 <?php
    if ($parent["title"]) {
      echo uwc_format_text_to_html($parent["title"]);
    } else {
      echo $this->translate("no_title");
    }
-?></a></li>
+?>
+              </div>
+            </a></li>
 <?php } ?>
           </ul>
         </div>
@@ -120,32 +137,29 @@
         <h1><?php echo $this->get_title(); ?></h1>
       </div>
 
-      <div class="push">
-        <div class="menu">
-          <ul>
-            <li>Sponsor 1</li>
-            <li>Sponsor 2</li>
-            <li>Sponsor 3</li>
-          </ul>
-        </div>
-      </div>
-
       <div class="spacer"></div>
 
       <div class="sub">
         <div class="menu">
           <ul>
-            <?php foreach ($this->get_children() as $child) { ?>
+            <?php $children=$this->get_children();
+  if (count($children)==0) {
+    $children=$this->get_promote();
+  }
+  if (count($children)==0) {
+    $children=$this->get_root();
+  }
+  foreach ($children as $child) { ?>
             <li><a href="<?php echo $this->make_url($child["path"]);?>">
 <?php
    if ($child["image_id"] && $child["image_icon_w"] && $child["image_icon_h"] && $child["title"]) {
 ?>
               <div class="icon">
-                <img class="icon" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo $child["image_icon_w"]; ?>" height="<?php echo $child["image_icon_h"]; ?>"></img>
+                <img class="icon" src="<?php echo $child[image_preview_url]; ?>" alt="<?php echo $child["title"]; ?>" title="<?php echo $child["title"]; ?>" width="<?php echo $child["image_icon_w"]; ?>" height="<?php echo $child["image_icon_h"]; ?>" />
               </div>
+<?php } ?>
               <div class="label">
 <?php
-   }
    if ($child["title"]) {
      echo uwc_format_text_to_html($child["title"]);
    } else {

@@ -525,6 +525,15 @@ class UWC_Data {
                        uwc_format_escape_sql($lang));
         $this->query($query);
     }
+
+    function select_promote_by_lang_and_status($lang,$status) {
+        $query=sprintf($this->sql->query["select_promote_by_lang_and_status"],
+                       (int) strlen($this->prefix)+1,
+                       uwc_format_escape_sql($this->prefix),
+                       uwc_format_escape_sql($lang),
+                       (int) uwc_format_escape_sql($status));
+        return $this->query_select($query);
+    }
 }
 
 ?>

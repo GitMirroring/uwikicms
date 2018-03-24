@@ -27,6 +27,7 @@ class UWC_Content {
     var $data_exists=false;
     var $children_updated=false;
     var $root_updated=false;
+    var $promote_updated=false;
     var $news_updated=false;
     var $rss_updated=false;
     var $tree_updated=false;
@@ -206,11 +207,31 @@ class UWC_Content {
         }
     }
 
+    function update_promote_data() {
+        if (!$this->promote_updated) {
+            $this->promote_updated=true;
+            $promote=array();
+            $this->data->select_promote_by_lang_and_status($this->lang,$this->get_user_status());
+            while ($row=$this->data->query_select_fetch_row()) {
+                array_push($promote,
+                           array("path"=>$row["content_path"],
+                                 "title"=>$row["content_title"]));
+            }
+            $this->data->query_select_free();
+            $this->promote=array();
+            foreach ($promote as $p) {
+                array_push($this->promote,
+                           array_merge($p,
+                                       $this->get_random_image_for_path($p["path"])));
+            }
+        }
+    }
+
     function update_news_data($news_max_nb, $news_max_age) {
         $this->update_children_data();
         if (!$this->news_updated) {
             $this->news_updated=true;
-            $this->news=array();
+            $news=array();
             if ($this->get_user_status()==2) {
                 $this->data->select_content_news_by_path_lang_status_and_domain_regex($this->path,$this->lang,$this->get_user_status(),$this->get_user_domain_regex(),$news_max_nb,$news_max_age);
             } else {
@@ -220,10 +241,16 @@ class UWC_Content {
                 $item = array("path"=>$row["content_path"],
                               "title"=>$row["content_title"]);
                 if (!in_array($item, $this->children)) {
-                    array_push($this->news, $item);
+                    array_push($news, $item);
                 }
             }
             $this->data->query_select_free();
+            $this->news=array();
+            foreach ($news as $n) {
+                array_push($this->news,
+                           array_merge($n,
+                                       $this->get_random_image_for_path($n["path"])));
+            }
         }
     }
 
@@ -321,13 +348,13 @@ class UWC_Content {
     function update_parents_data() {
         if (!$this->parents_updated) {
             $this->parents_updated=true;
-            $this->parents=array();
+            $parents=array();
             //data for the "up" link is collected here
             $this->up=false;
             $this->home=false;
             $path=$this->path;
             $old_path="";
-            //array_push($this->parents,array("path"=>$path,"title"=>$this->get_title()));
+            //array_push($parents,array("path"=>$path,"title"=>$this->get_title()));
             while ($path!="" && $path!=$old_path) {
                 $old_path=$path;
                 $path=uwc_content_get_parent_path($path);
@@ -342,7 +369,7 @@ class UWC_Content {
                     $title=""; // we may miss a parent from db, this can be normal
                 }
                 $this->data->query_select_free();
-                array_push($this->parents,array("path"=>$path,"title"=>$title));
+                array_push($parents,array("path"=>$path,"title"=>$title));
                 if (!$this->up) {
                     $this->up=array("path"=>$path,"title"=>$title);
                 }
@@ -350,7 +377,13 @@ class UWC_Content {
                     $this->home=array("path"=>$path,"title"=>$title);
                 }
             }
-            $this->parents=array_reverse($this->parents);
+            $parents=array_reverse($parents);
+            $this->parents=array();
+            foreach ($parents as $parent) {
+                array_push($this->parents,
+                           array_merge($parent,
+                                       $this->get_random_image_for_path($parent["path"])));
+            }
         }
     }
 
@@ -459,6 +492,11 @@ class UWC_Content {
     function get_root() {
         $this->update_root_data();
         return $this->root;
+    }
+
+    function get_promote() {
+        $this->update_promote_data();
+        return $this->promote;
     }
 
     function get_news($news_max_nb, $news_max_age) {

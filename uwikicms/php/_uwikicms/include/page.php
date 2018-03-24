@@ -426,6 +426,10 @@ class UWC_Page {
         return $this->content->get_root();
     }
 
+    function get_promote() {
+        return $this->content->get_promote();
+    }
+
     function get_news() {
         return $this->content->get_news($this->get_news_max_nb(), $this->get_news_max_age());
     }

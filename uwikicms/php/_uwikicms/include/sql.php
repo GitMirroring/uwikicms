@@ -67,6 +67,7 @@ class UWC_Sql {
         "move_image"=>"UPDATE uwikicms_image SET image_container_path=CONCAT('%s',SUBSTRING(image_container_path,%d)) WHERE image_container_path LIKE '%s%%'",
         "select_content_for_renum"=>"SELECT content_path, content_lang, content_order FROM uwikicms_content ORDER BY content_order, content_path, content_lang",
         "update_content_for_renum"=>"UPDATE uwikicms_content SET content_order=%d WHERE content_path='%s' AND content_lang='%s'",
+        "select_promote_by_lang_and_status"=>"SELECT SUBSTRING(content_path,%d) AS content_path, content_title FROM uwikicms_promote, uwikicms_content WHERE promote_content_path=content_path AND promote_site_dbprefix='%s' AND content_lang='%s' AND content_status<=%d ORDER BY RAND()",
 
         ""=>""
     );

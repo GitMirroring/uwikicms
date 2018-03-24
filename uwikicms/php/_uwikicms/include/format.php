@@ -152,7 +152,7 @@ function uwc_format_html_for_img_link_preview($url_page,$url,$url_preview,$w,$h,
     if (!$url) {
         $url = $url_page;
     }
-    $html="\n<div class=\"$style\"><ul><li><div class=\"preview\"><a href=\"$url\"><img class=\"preview\" src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\"></img></div><div class=\"legend\">$longdesc</div></a></li></ul></div>\n\n";
+    $html="\n<div class=\"$style\"><ul><li><a href=\"$url\"><div class=\"preview\"><img class=\"preview\" src=\"$url_preview\" width=\"$w\" height=\"$h\" alt=\"$alt\" /></div><div class=\"legend\">$longdesc</div></a></li></ul></div>\n\n";
 
     return $html;
 }

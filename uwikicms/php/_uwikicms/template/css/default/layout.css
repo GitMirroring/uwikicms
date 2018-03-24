@@ -132,7 +132,9 @@ text-align: center;
 }
 
 .preview div {
-width:100%;
+display:inline;
+display:100%;
+text-align: center;
 }
 
 .preview img{

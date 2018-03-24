@@ -180,6 +180,14 @@ class UWC_Image {
         return null;
     }
 
+    function get_root() {
+        return $this->container->get_root();
+    }
+
+    function get_promote() {
+        return $this->container->get_promote();
+    }
+
     function get_news() {
         return null;
     }
