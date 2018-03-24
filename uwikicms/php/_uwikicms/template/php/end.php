@@ -112,44 +112,18 @@
         <div class="menu">
           <ul>
 <?php if ($this->need_rss()) { ?>
-            <li><a href="<?php echo $this->get_rss_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/rss.png" width="<?php echo $this->get_rss_width(); ?>" height="<?php echo $this->get_rss_height(); ?>" alt="<?php echo sprintf($this->translate("rss"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("rss_about"),$this->get_title()); ?>" /></a></li>
+            <li><a href="<?php echo $this->get_rss_url(); ?>"><div class="icon"><img src="<?php echo $this->get_images_dir(); ?>/rss.png" width="<?php echo $this->get_rss_width(); ?>" height="<?php echo $this->get_rss_height(); ?>" alt="<?php echo sprintf($this->translate("rss"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("rss_about"),$this->get_title()); ?>" /></a></li></li>
 <?php } ?>
 <?php if ($this->need_share()) { ?>
-            <li><a href="<?php echo $this->get_facebook_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/facebook.png" width="<?php echo $this->get_facebook_width(); ?>" height="<?php echo $this->get_facebook_height(); ?>" alt="<?php echo sprintf($this->translate("facebook"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("facebook_about"),$this->get_title()); ?>" /></a></li>
-            <li><a href="<?php echo $this->get_twitter_url(); ?>"><img src="<?php echo $this->get_images_dir(); ?>/twitter.png" width="<?php echo $this->get_twitter_width(); ?>" height="<?php echo $this->get_twitter_height(); ?>" alt="<?php echo sprintf($this->translate("twitter"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("twitter_about"),$this->get_title()); ?>" /></a></li>
+            <li><div class="icon"><a href="<?php echo $this->get_facebook_url(); ?>"><div class="icon"><img src="<?php echo $this->get_images_dir(); ?>/facebook.png" width="<?php echo $this->get_facebook_width(); ?>" height="<?php echo $this->get_facebook_height(); ?>" alt="<?php echo sprintf($this->translate("facebook"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("facebook_about"),$this->get_title()); ?>" /></div></a></li>
+            <li><a href="<?php echo $this->get_twitter_url(); ?>"><div class="icon"><img src="<?php echo $this->get_images_dir(); ?>/twitter.png" width="<?php echo $this->get_twitter_width(); ?>" height="<?php echo $this->get_twitter_height(); ?>" alt="<?php echo sprintf($this->translate("twitter"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("twitter_about"),$this->get_title()); ?>" /></div></a></li>
+<?php } ?>
+<?php if ($this->need_pinterest()) { ?>
+            <li><a href="<?php echo $this->get_pinterest_url(); ?>"><div class="icon"><img src="<?php echo $this->get_images_dir(); ?>/pinterest.png" width="<?php echo $this->get_pinterest_width(); ?>" height="<?php echo $this->get_pinterest_height(); ?>" alt="<?php echo sprintf($this->translate("pinterest"),$this->get_title()); ?>" title="<?php echo sprintf($this->translate("pinterest_about"),$this->get_title()); ?>" /></a></li></li>
 <?php } ?>
           </ul>
         </div>
       </div>
-
-      <div class="spacer"></div>
-
-  <div class="about">
-  <div class="info">
-  <ul>
-    <li>
-    <?php echo $this->translate2("page_generated_by_uwikicms", $this->conf->version,$this->today()); ?>
-    </li>
-    <?php if ($this->need_rights()) { ?>
-    <li>
-    <?php echo $this->get_rights(); ?>
-    </li>
-    <?php } ?>
-    <?php if ($this->need_last_update()) { ?>
-    <li>
-    <?php echo $this->get_last_update(); ?>
-    </li>
-    <?php } ?>
-    <?php if ($this->need_absolute_url()) { ?>
-    <li>
-      <?php echo $this->translate("source"); ?>
-      <a href="<?php echo $this->get_absolute_url(); ?>"><?php echo $this->get_absolute_url_clean(); ?></a>
-    </li>
-    <?php } ?>
-  </ul>
-
-  </div>
-  </div>
 
   </body>
 </html>

@@ -137,7 +137,6 @@ width:100%;
 
 .preview img{
 float: none;
-max-width:200px;
 width:100%;
 height:auto;
 padding: 1em;
@@ -151,22 +150,20 @@ text-align: center;
 
 .icon div {
 display:inline;
-width:25%;
+display:100%;
 text-align: center;
 }
 
 .icon img{
 float: none;
-max-width:75px;
 display:inline;
-width:100%;
 height:auto;
 padding: 0.2em;
 }
 
 .label {
 display:inline;
-width: 75%;
+width: 100%;
 float: none;
 text-align: center;
 }
