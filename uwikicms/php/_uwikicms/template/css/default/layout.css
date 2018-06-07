@@ -19,21 +19,21 @@
 */
 
 * {
-    box-sizing: border-box;
     float: left;
     padding: 0px;
     margin: 0px;
+    box-sizing: border-box;
     border-width: 0px;
     border-style: solid;
 }
 
 .page {
-      width: 100%;
-      }
+    width: 100%;
+}
 
 .spacer {
-     width: 100%;
-     height: 0%;
+    width: 100%;
+    height: 0%;
 }
 
 .menu ul {
@@ -44,7 +44,7 @@
 }
 
 .menu li {
-display:block;
+    display:block;
     padding: 0.5em;
     border-color: transparent;
     border-width: 1px;
@@ -52,12 +52,12 @@ display:block;
 }
 
 .menu {
-width: 100%;
+    width: 100%;
 }
 
 .menu div {
-width:100%;
-text-align: center;
+    width:100%;
+    text-align: center;
 }
 
 .info ul {
@@ -68,7 +68,7 @@ text-align: center;
 }
 
 .info li {
-display:block;
+    display:block;
     padding: 0.5em;
     border-color: transparent;
     border-width: 1px;
@@ -76,19 +76,19 @@ display:block;
 }
 
 .info {
-width: 100%;
+    width: 100%;
 }
 
 .info div {
-width:100%;
-text-align: center;
+    width:100%;
+    text-align: center;
 }
 
 .full {
-display:inline-block;
-width:100%;
-height:100%;
-text-align: center;
+    display:inline-block;
+    width:100%;
+    height:100%;
+    text-align: center;
 }
 
 .odd ul {
@@ -100,7 +100,7 @@ text-align: center;
 }
 
 .odd li {
-display:block;
+    display:block;
     padding: 0.5em;
     border-color: transparent;
     border-width: 1px;
@@ -108,7 +108,7 @@ display:block;
 }
 
 .odd div {
-text-align: center;
+    text-align: center;
 }
 
 .even ul {
@@ -128,56 +128,138 @@ text-align: center;
 }
 
 .even div {
-text-align: center;
+    text-align: center;
 }
 
 .preview div {
-display:inline;
-display:100%;
-text-align: center;
+    display:inline;
+    display:100%;
+    text-align: center;
 }
 
 .preview img{
-float: none;
-width:100%;
-height:auto;
-padding: 1em;
+    float: none;
+    width:100%;
+    height:auto;
+    padding: 1em;
 }
 
 .legend {
-width: 100%;
-float: none;
-text-align: center;
+    width: 100%;
+    float: none;
+    text-align: center;
 }
 
 .icon div {
-display:inline;
-display:100%;
-text-align: center;
+    display:inline;
+    display:100%;
+    text-align: center;
 }
 
 .icon img{
-float: none;
-display:inline;
-height:auto;
-padding: 0.2em;
+    float: none;
+    display:inline;
+    height:auto;
+    padding: 0.2em;
 }
 
 .label {
-display:inline;
-width: 100%;
-float: none;
-text-align: center;
+    display:inline;
+    width: 100%;
+    float: none;
+    text-align: center;
 }
 
 .odd div {
-    display:block;
-text-align: center;
+    display: block;
+    text-align: center;
 }
 
 .even div {
-    display:block;
-text-align: center;
+    display: block;
+    text-align: center;
+}
+
+.content p {
+    margin: 1em;
+    float: none;
+}
+
+.content h1 {
+    margin: 1em;
+    float: none;
+}
+
+.content h2 {
+    margin: 1em;
+    float: none;
+}
+
+.content h3 {
+    margin: 1em;
+    float: none;
+}
+
+.content h4 {
+    margin: 1em;
+    float: none;
+}
+
+.content h5 {
+    margin: 1em;
+    float: none;
+}
+
+.content ul {
+    margin: 2em;
+    float: none;
+}
+
+.content ol {
+    margin: 2em;
+    float: none;
+}
+
+.content li {
+    float: none;
+}
+
+.content dl {
+    margin: 1em;
+    float: none;
+}
+
+.content dt {
+    float: none;
+}
+
+.content dd {
+    float: none;
+}
+
+.content input {
+    margin: 1em;
+    float: none;
+}
+
+.message p {
+    margin: 2em;
+    float: none;
+}
+
+.message input {
+    margin: 2em;
+    float: none;
+}
+
+#message p {
+    float: none;
+    margin: 12em;
+}
+
+#message input {
+    margin: 2em;
+    float: none;
 }
 
 .lang {width: 20%;}
@@ -196,54 +278,54 @@ text-align: center;
 .sub li {width: 100%;}
 .main {width: 80%;}
 .title {width: 100%;}
-.content {width: 100%;}
 .admin {width: 100%;}
 .admin li {width: 10%;}
 .about {width: 100%;}
 .about li {width: 33.33%;}
 .even {float: right;}
+.even div {float: right;}
+.even li {float: right;}
 .odd {float: left;}
+.odd div {float: left;}
+.odd li {float: left;}
 
 @media only screen and (max-width: 600px) {
-.lang {width: 100%;}
-.root {display: none;}
-.breadcrumbs {width: 100%}
-.breadcrumbs li {width: 100%;}
-.share {width: 100%;}
-.news {display: none;}
-.push {width: 100%;}
-.push li {width: 100%;}
-.sub {width: 100%;}
-.sub li {width: 50%;}
-.main {width: 100%;}
-.admin {width: 100%;}
-.admin li {width: 20%;}
-.about {width: 100%;}
-.about li {width: 50%;}
-.even {float: none; }
-.odd {float: none; }
+    .lang {width: 100%;}
+    .root {display: none;}
+    .breadcrumbs {width: 100%}
+    .breadcrumbs li {width: 100%;}
+    .share {width: 100%;}
+    .news {display: none;}
+    .push {width: 100%;}
+    .push li {width: 100%;}
+    .sub {width: 100%;}
+    .sub li {width: 50%;}
+    .main {width: 100%;}
+    .admin {width: 100%;}
+    .admin li {width: 20%;}
+    .about {width: 100%;}
+    .about li {width: 50%;}
 }
 
 @media only screen and (min-width: 1200px) {
-.lang {width: 16.66%;}
-.lang li {width: 50%;}
-.root {width: 83.33%;}
-.root li {width: 10%;}
-.breadcrumbs {width: 83.33%}
-.breadcrumbs li {width: 10%;}
-.share {width: 16.66%;}
-.share li {width: 33.33%;}
-.news {width: 83.33%;}
-.news li {width: 10.0%;}
-.push {width: 100.00%;}
-.push li {width: 33.33%;}
-.sub {width: 16.66%;}
-.sub li {width: 100%;}
-.main {width: 75%;}
-.admin {width: 8.33%;}
-.admin li {width: 100%;}
-.title {width: 100%;}
-.content {width: 100%;}
-.about {width: 100%;}
-.about li {width: 16.66%;}
+    .lang {width: 16.66%;}
+    .lang li {width: 50%;}
+    .root {width: 83.33%;}
+    .root li {width: 10%;}
+    .breadcrumbs {width: 83.33%}
+    .breadcrumbs li {width: 10%;}
+    .share {width: 16.66%;}
+    .share li {width: 33.33%;}
+    .news {width: 83.33%;}
+    .news li {width: 10.0%;}
+    .push {width: 100.00%;}
+    .push li {width: 33.33%;}
+    .sub {width: 16.66%;}
+    .sub li {width: 100%;}
+    .main {width: 75%;}
+    .admin {width: 8.33%;}
+    .admin li {width: 100%;}
+    .title {width: 100%;}
+    .about {width: 100%;}
+    .about li {width: 16.66%;}
 }

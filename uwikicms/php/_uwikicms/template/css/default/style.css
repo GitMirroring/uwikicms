@@ -19,170 +19,187 @@
 */
 
 /*
+  White: #ffffff
+  Black: #000000
+  Grey: #cccccc
   Blue: #0e3083
   Red: #e2001a
   Yellow: #ffd529
-  Grey: #404040
 */
 
 .page {
-      color: white;
-      background-color: black;
+    color: #ffffff;
+    background-color: #000000;
 }
 
 .title {
-color: #ffffff;
-background-color: blue;
+    color: #ffffff;
+    background-color: #0e3083;
 }
 
 .status0 {
-color: black;
-background-color: white;
+    color: #000000;
+    background-color: #ffffff;
 }
 
 .status1 {
-color: black;
-background-color: yellow;
+    color: #000000;
+    background-color: #ffd529;
 }
 
 .status2 {
-color: black;
-background-color: yellow;
+    color: #000000;
+    background-color: #ffd529;
 }
 
 .status3 {
-color: black;
-background-color: yellow;
+    color: #000000;
+    background-color: #ffd529;
 }
 
 .menu li {
-      color: white;
-      border-color: blue;
-      background-color: blue;
+    color: #ffffff;
+    border-color: #0e3083;
+    background-color: #0e3083;
 }
 
 .menu li:hover {
-      color: yellow;
-      border-color: yellow;
-      background-color: red;
+    color: #ffd529;
+    border-color: #ffd529;
+    background-color: #e2001a;
+}
+
+.odd p {
+    color: #ffffff;
+    background-color: transparent;
 }
 
 .odd li {
-      color: white;
-      border-color: black;
-      background-color: red;
+    color: #ffffff;
+    border-color: #000000;
+    background-color: #e2001a;
 }
 
 .odd li:hover {
-      color: yellow;
-      border-color: yellow;
-      background-color: blue;
+    color: #ffd529;
+    border-color: #ffd529;
+    background-color: #0e3083;
+}
+
+.even p {
+    color: #ffffff;
+    background-color: transparent;
 }
 
 .even li {
-      color: white;
-      border-color: black;
-      background-color: red;
+    color: #ffffff;
+    border-color: #000000;
+    background-color: #e2001a;
 }
 
 .even li:hover {
-      color: yellow;
-      border-color: yellow;
-      background-color: blue;
+    color: #ffd529;
+    border-color: #ffd529;
+    background-color: #0e3083;
 }
 
 .menu a {
-      color: white;
-      background-color: transparent;
-      text-decoration: none;
+    color: #ffffff;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .menu a:active {
-      color: yellow;
-      background-color: transparent;
-      text-decoration: none;
+    color: #ffd529;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .menu a:visited {
-      color: grey;
-      background-color: transparent;
-      text-decoration: none;
+    color: #cccccc;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .menu a:hover {
-      color: yellow;
-      background-color: transparent;
-      text-decoration: none;
+    color: #ffd529;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .odd a {
-      color: white;
-      background-color: transparent;
-      text-decoration: none;
+    color: #ffffff;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .odd a:active {
-      color: yellow;
-      background-color: transparent;
-      text-decoration: none;
+    color: #ffd529;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .odd a:visited {
-      color: grey;
-      background-color: transparent;
-      text-decoration: none;
+    color: #cccccc;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .odd a:hover {
-      color: yellow;
-      background-color: transparent;
-      text-decoration: none;
+    color: #ffd529;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .even a {
-      color: white;
-      background-color: transparent;
-      text-decoration: none;
+    color: #ffffff;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .even a:active {
-      color: yellow;
-      background-color: transparent;
-      text-decoration: none;
+    color: #ffd529;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .even a:visited {
-      color: grey;
-      background-color: transparent;
-      text-decoration: none;
+    color: #cccccc;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .even a:hover {
-      color: yellow;
-      background-color: transparent;
-      text-decoration: none;
+    color: #ffd529;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .content a {
-      color: black;
-      background-color: transparent;
-      text-decoration: none;
+    color: #000000;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .content a:active {
-      color: black;
-      background-color: transparent;
-      text-decoration: none;
+    color: #000000;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .content a:visited {
-      color: black;
-      background-color: transparent;
-      text-decoration: none;
+    color: #000000;
+    background-color: transparent;
+    text-decoration: none;
 }
 
 .content a:hover {
-      color: black;
-      background-color: transparent;
-      text-decoration: none;
+    color: #000000;
+    background-color: transparent;
+    text-decoration: none;
+}
+
+.content input {
+    color: #000000;
+    background-color: #ffd529;
 }

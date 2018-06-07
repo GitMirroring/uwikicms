@@ -19,7 +19,8 @@
  MA  02110-1301  USA
 */
 ?>
-    </div>
+        </div>
+      </div>
 
 <div class="admin">
 <div class="menu">

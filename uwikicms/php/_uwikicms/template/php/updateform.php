@@ -36,7 +36,7 @@
      ?><option value="<?php echo $i; ?>" selected="selected"><?php echo $this->translate("status_".$i); ?></option>
      <?php } else {
      ?><option value="<?php echo $i; ?>"><?php echo $this->translate("status_".$i); ?></option>
-     <?php } 
+     <?php }
    } ?>
 </select></dd>
 <dt><?php echo $this->translate("path"); ?></dt>
@@ -47,21 +47,21 @@
 <dd><input type="checkbox" name="do_date_update" value="1" checked="checked" class="edit" /></dd>
 <?php foreach($this->get_images_list() as $id => $image_data) { ?>
     <dt>
-      [&nbsp;img:<?php echo $id; ?>&nbsp;] 
+      [&nbsp;img:<?php echo $id; ?>&nbsp;]
     </dt>
     <dd>
        <div class="image">
-       <a href="<?php echo $this->make_url(uwc_image_make_page_url($this->get_path(),$id)); ?>"><img src="<?php echo $this->make_url(uwc_image_make_preview_url($this->get_path(),$id)); ?>" width="<?php echo $image_data["preview_w"]; ?>" height="<?php echo $image_data["preview_h"]; ?>" alt="<?php echo uwc_format_text_to_html($image_data["alt"]); ?>" title="<?php echo $this->translate4("filename_width_height_size",$image_data["filename"],$image_data["full_w"],$image_data["full_h"],uwc_format_readable_size($image_data["size"])); ?>" class="msiehackimage" /></a>       
+       <a href="<?php echo $this->make_url(uwc_image_make_page_url($this->get_path(),$id)); ?>"><img src="<?php echo $this->make_url(uwc_image_make_preview_url($this->get_path(),$id)); ?>" width="<?php echo $image_data["preview_w"]; ?>" height="<?php echo $image_data["preview_h"]; ?>" alt="<?php echo uwc_format_text_to_html($image_data["alt"]); ?>" title="<?php echo $this->translate4("filename_width_height_size",$image_data["filename"],$image_data["full_w"],$image_data["full_h"],uwc_format_readable_size($image_data["size"])); ?>" class="msiehackimage" /></a>
        </div>
     </dd>
 <?php } ?>
 </dl>
 </div>
 
+<div class="spacer"></div>
+
 <div id="message" class="default">
 <input type="submit" name="submit" value="<?php echo $this->translate("update"); ?>" class="button" />
 </div>
 
 </form>
-
-

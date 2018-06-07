@@ -41,12 +41,10 @@
 </dl>
 </div>
 
+<div class="spacer"></div>
+
 <div id="message" class="default">
 <input type="submit" name="submit" value="<?php echo $this->translate("update"); ?>" class="button" />
 </div>
 
 </form>
-
-
-
-
