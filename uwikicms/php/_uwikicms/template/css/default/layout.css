@@ -211,17 +211,18 @@
 }
 
 .content ul {
-    margin: 2em;
+    margin: 3em;
     float: none;
 }
 
 .content ol {
-    margin: 2em;
+    margin: 3em;
     float: none;
 }
 
 .content li {
     float: none;
+    width:100%;
 }
 
 .content dl {
@@ -231,10 +232,12 @@
 
 .content dt {
     float: none;
+    width:30%;
 }
 
 .content dd {
     float: none;
+    width:70%;
 }
 
 .content input {
