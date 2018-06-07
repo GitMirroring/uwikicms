@@ -164,8 +164,10 @@ class UWC_Image {
     }
 
     function get_up() {
-        return Array("path"=>$this->container->get_path(),
-                     "title"=>$this->container->get_title());
+        $up = Array("path"=>$this->container->get_path(),
+                    "title"=>$this->container->get_title());
+        $up = array_merge($up, $this->container->get_random_image_for_path($up["path"]));
+        return $up;
     }
 
     function get_parents() {

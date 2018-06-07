@@ -56,109 +56,109 @@ background-color: yellow;
 }
 
 .menu li {
-      color: black;
+      color: white;
       border-color: blue;
       background-color: blue;
 }
 
 .menu li:hover {
-      color: black;
-      border-color: black;
+      color: yellow;
+      border-color: yellow;
       background-color: red;
 }
 
 .odd li {
-      color: black;
+      color: white;
       border-color: black;
       background-color: red;
 }
 
 .odd li:hover {
-      color: black;
-      border-color: black;
+      color: yellow;
+      border-color: yellow;
       background-color: blue;
 }
 
 .even li {
-      color: black;
+      color: white;
       border-color: black;
       background-color: red;
 }
 
 .even li:hover {
-      color: black;
-      border-color: black;
+      color: yellow;
+      border-color: yellow;
       background-color: blue;
 }
 
 .menu a {
-      color: black;
+      color: white;
       background-color: transparent;
       text-decoration: none;
 }
 
 .menu a:active {
-      color: black;
+      color: yellow;
       background-color: transparent;
       text-decoration: none;
 }
 
 .menu a:visited {
-      color: black;
+      color: grey;
       background-color: transparent;
       text-decoration: none;
 }
 
 .menu a:hover {
-      color: black;
+      color: yellow;
       background-color: transparent;
       text-decoration: none;
 }
 
 .odd a {
-      color: black;
+      color: white;
       background-color: transparent;
       text-decoration: none;
 }
 
 .odd a:active {
-      color: black;
+      color: yellow;
       background-color: transparent;
       text-decoration: none;
 }
 
 .odd a:visited {
-      color: black;
+      color: grey;
       background-color: transparent;
       text-decoration: none;
 }
 
 .odd a:hover {
-      color: black;
+      color: yellow;
       background-color: transparent;
       text-decoration: none;
 }
 
 .even a {
-      color: black;
+      color: white;
       background-color: transparent;
       text-decoration: none;
 }
 
 .even a:active {
-      color: black;
+      color: yellow;
       background-color: transparent;
       text-decoration: none;
 }
 
 .even a:visited {
-      color: black;
+      color: grey;
       background-color: transparent;
       text-decoration: none;
 }
 
 .even a:hover {
-      color: black;
+      color: yellow;
       background-color: transparent;
       text-decoration: none;
 }
