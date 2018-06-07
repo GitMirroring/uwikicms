@@ -18,39 +18,21 @@
   MA  02110-1301  USA
 */
 
+/*
+  Blue: #0e3083
+  Red: #e2001a
+  Yellow: #ffd529
+  Grey: #404040
+*/
+
 .page {
-      color: black;
-      background-color: grey;
+      color: white;
+      background-color: black;
 }
 
 .title {
-color: white;
-background-color: black;
-}
-
-.info {
-      color: black;
-      background-color: white;
-}
-
-.info a {
-      color: black;
-      background-color: white;
-}
-
-.info a:active {
-      color: black;
-      background-color: white;
-}
-
-.info a:visited {
-      color: black;
-      background-color: white;
-}
-
-.info a:hover {
-      color: black;
-      background-color: white;
+color: #ffffff;
+background-color: blue;
 }
 
 .status0 {
@@ -60,57 +42,63 @@ background-color: white;
 
 .status1 {
 color: black;
-background-color: grey;
+background-color: yellow;
 }
 
 .status2 {
 color: black;
-background-color: grey;
+background-color: yellow;
 }
 
 .status3 {
 color: black;
-background-color: grey;
+background-color: yellow;
+}
+
+.menu li {
+      color: black;
+      border-color: blue;
+      background-color: blue;
 }
 
 .menu li:hover {
-      color: white;
-      border-color: white;
-      background-color: black;
+      color: black;
+      border-color: black;
+      background-color: red;
 }
 
 .odd li {
-      color: white;
-      border-color: transparent;
-      background-color: black;
+      color: black;
+      border-color: black;
+      background-color: red;
 }
 
 .odd li:hover {
       color: black;
       border-color: black;
-      background-color: white;
+      background-color: blue;
 }
 
 .even li {
-      color: white;
-      border-color: transparent;
-      background-color: black;
+      color: black;
+      border-color: black;
+      background-color: red;
 }
 
 .even li:hover {
       color: black;
       border-color: black;
-      background-color: white;
+      background-color: blue;
 }
 
 .menu a {
-      color: white;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
 
 .menu a:active {
-      color: grey;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
@@ -122,13 +110,13 @@ background-color: grey;
 }
 
 .menu a:hover {
-      color: white;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
 
 .odd a {
-      color: white;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
@@ -140,7 +128,7 @@ background-color: grey;
 }
 
 .odd a:visited {
-      color: grey;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
@@ -152,7 +140,7 @@ background-color: grey;
 }
 
 .even a {
-      color: white;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
@@ -164,7 +152,7 @@ background-color: grey;
 }
 
 .even a:visited {
-      color: grey;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
@@ -176,13 +164,13 @@ background-color: grey;
 }
 
 .content a {
-      color: white;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
 
 .content a:active {
-      color: grey;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
@@ -194,7 +182,7 @@ background-color: grey;
 }
 
 .content a:hover {
-      color: white;
+      color: black;
       background-color: transparent;
       text-decoration: none;
 }
