@@ -203,3 +203,13 @@
     color: #000000;
     background-color: #ffd529;
 }
+
+.content select {
+    color: #000000;
+    background-color: #ffd529;
+}
+
+.content textarea {
+    color: #000000;
+    background-color: #ffd529;
+}

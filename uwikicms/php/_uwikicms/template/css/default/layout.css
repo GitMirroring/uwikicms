@@ -254,13 +254,14 @@
 
 #message p {
     float: none;
-    margin: 12em;
+    margin: 2em;
 }
 
 #message input {
     margin: 2em;
     float: none;
 }
+
 
 .lang {width: 20%;}
 .lang li {width: 50%;}
