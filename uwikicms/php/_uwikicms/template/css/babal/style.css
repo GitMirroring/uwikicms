@@ -324,3 +324,21 @@ h6 {
 .textmode {
     display: none;
 }
+
+@media only screen and (max-width: 799px) {
+    .mobile {
+        display: inline;
+    }
+    .desktop {
+        display: none;
+    }
+}
+
+@media only screen and (min-width: 800px) {
+    .mobile {
+        display: none;
+    }
+    .desktop {
+        display: inline;
+    }
+}
