@@ -19,7 +19,7 @@
 */
 
 body {
-    font-size: medium;
+    font-size: large;
     color: #ffffff;
     background-color: #000000;
     background-image: url('../../images/babal/stars-sky.png');
@@ -114,102 +114,102 @@ a:hover {
     margin-bottom: 1em;
 }
 .box {
-    font-size: small;
+    font-size: medium;
     color: #ffffff;
     background-color: #292929;
 }
 .image {
-    font-size: small;
+    font-size: medium;
     color: #ffffff;
     background-color: #d629d6;
 }
 .default input {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #ffffff;
 }
 .status0 input {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #ffffff;
 }
 .status1 input {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #d6d6d6;
 }
 .status2 input {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #d6d6d6;
 }
 .status3 input {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #d6d6d6;
 }
 .box input {
-    font-size: small;
+    font-size: medium;
     color: #000000;
     background-color: #ffffff;
 }
 .default textarea {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #ffffff;
 }
 .status0 textarea {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #ffffff;
 }
 .status1 textarea {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #d6d6d6;
 }
 .status2 textarea {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #d6d6d6;
 }
 .status3 textarea {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #d6d6d6;
 }
 .box textarea {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #ffffff;
 }
 .default select {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #ffffff;
 }
 .status0 select {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #ffffff;
 }
 .status1 select {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #d6d6d6;
 }
 .status2 select {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #d6d6d6;
 }
 .status3 select {
-    font-size: medium;
+    font-size: large;
     color: #000000;
     background-color: #d6d6d6;
 }
 .box select {
-    font-size: small;
+    font-size: medium;
     color: #000000;
     background-color: #ffffff;
 }
