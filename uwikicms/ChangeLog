@@ -1,3 +1,7 @@
+2021-01-30 : Christian Mauduit <ufoot@ufoot.org>
+
+	* Added Babal theme.
+
 2017-10-18 : Christian Mauduit <ufoot@ufoot.org>
 
 	* Less links in the action box.
@@ -321,4 +325,3 @@
 	* PHPWiki parsing is enabled, works but for images/links.
 	* Added code from PHPWiki 1.2.8.
 	* Debug RST parser implemented.
-
